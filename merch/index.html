@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG Merch Team">
 <meta property="og:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010150">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010150">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG Merch Team">
 <meta name="twitter:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010150">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#0b0b0b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -81,6 +81,10 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
 .st-x{width:100%;display:grid;justify-items:center;gap:12px;border-top:2px dashed var(--ink);margin-top:8px;padding-top:18px}
 .st-x[hidden]{display:none}
 .st-x .ladder{width:100%;text-align:left}
+/* targets sized so "$1,000" fits its tile at every width (Lauren 01/12): 2 across up to 700px, smaller figures, no wrapping */
+@media (max-width:700px){.st-x .ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st-x .rung{padding:12px 12px 10px}
+.st-x .rung b{font-size:clamp(22px,7vw,30px);white-space:nowrap}
 .st-x .caps{color:var(--ink-2)}
 
 /* find */
