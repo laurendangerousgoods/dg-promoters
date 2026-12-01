@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG Merch Team">
 <meta property="og:description" content="Dangerous Goods promoter merch team: find your code, copy your link, merch credit and the next drop dates.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202611250357">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202611250357">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010044">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010044">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG Merch Team">
 <meta name="twitter:description" content="Dangerous Goods promoter merch team: find your code, copy your link, merch credit and the next drop dates.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202611250357">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010044">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#0b0b0b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -137,6 +137,23 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
 @media (max-width:440px){.date{grid-template-columns:78px minmax(0,1fr)}.date .chip{grid-column:2;justify-self:start}}
 .tz{margin:0;text-align:center;color:var(--muted);font-size:13.5px}
 
+/* sales leaderboard (Lauren 01/12): rank badge like the credit ladder rungs (1st = black/pink, 2nd = pink, 3rd = soft pink),
+   code + Instagram, total sales right, bar scaled to the leader */
+.lb{display:grid;border-top:2px solid var(--ink)}
+.lb-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
+.lb-rank{width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--ink);font-weight:900;font-stretch:112%;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.lb-row:nth-child(1) .lb-rank{background:var(--ink);color:var(--pink)}
+.lb-row:nth-child(2) .lb-rank{background:var(--pink)}
+.lb-row:nth-child(3) .lb-rank{background:var(--pink-soft)}
+.lb-who{display:grid;gap:2px;min-width:0}
+.lb-who .cd{font-weight:900;font-stretch:112%;font-size:clamp(19px,5.4vw,24px);letter-spacing:-.005em;line-height:1.05;overflow-wrap:anywhere;justify-self:start}
+.lb-who .ig{font-weight:500;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
+.lb-row.me .lb-who .cd{background:var(--pink);padding:0 4px}
+.lb-amt{text-align:right;font-weight:900;font-stretch:112%;font-size:clamp(24px,6.6vw,32px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-amt small{display:block;margin-top:4px;font-weight:700;font-stretch:100%;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.lb-bar{grid-column:2 / -1;height:6px;background:var(--pink-soft)}
+.lb-bar i{display:block;height:100%;background:var(--ink)}
+
 .foot{display:grid;gap:6px;justify-items:center;text-align:center;color:var(--ink-2);font-size:13.5px;border-top:2px solid var(--ink);padding-top:18px}
 .foot p{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -156,6 +173,12 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     <span class="pill" id="st-pill">Up next</span>
     <h3 id="st-h">Early access opens Wed 25 Nov, 6PM</h3>
     <p id="st-p">Sign ups get into Drop 004 a full 24 hours before everyone else, and that includes you. 40% off storewide plus free shipping.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="lb-h">
+    <h2 id="lb-h">Sales leaderboard</h2>
+    <p class="lead" id="lb-n">Total sales through your code</p>
+    <div class="lb" id="lb"></div>
   </section>
 
   <section class="sec find" aria-labelledby="find-h">
@@ -288,8 +311,26 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     '</div>';
   }
 
+  /* sales leaderboard: Lauren sends the totals (merch store sales through each code); update asAt + rows, highest first */
+  var LEADERS = { asAt: 'Tue 1 Dec', rows: [['STEVEHDG', 419], ['MADISUNDG', 285], ['ANTONDG', 216]] };
+  function renderLb(){
+    var rows = LEADERS.rows.slice().sort(function(a,b){ return b[1] - a[1]; });
+    var top = rows.length ? rows[0][1] : 0;
+    $('lb-n').textContent = 'Total sales through your code · as at ' + LEADERS.asAt.replace(/ /g, ' ');
+    $('lb').innerHTML = rows.map(function(r, i){
+      var p = TEAM.filter(function(x){ return x.code === r[0]; })[0];
+      var me = selected && p && selected.ig === p.ig;
+      return '<div class="lb-row' + (me ? ' me' : '') + '">' +
+        '<span class="lb-rank" aria-label="Number ' + (i + 1) + '">' + (i + 1) + '</span>' +
+        '<div class="lb-who"><span class="cd">' + esc(r[0]) + '</span>' + (p ? '<span class="ig">@' + esc(p.ig) + '</span>' : '') + '</div>' +
+        '<div class="lb-amt">$' + r[1].toLocaleString('en-AU') + '<small>Total sales</small></div>' +
+        '<div class="lb-bar" aria-hidden="true"><i style="width:' + (top ? Math.max(4, Math.round(r[1] / top * 100)) : 0) + '%"></i></div>' +
+      '</div>';
+    }).join('');
+  }
+
   function renderCard(){ $('card').innerHTML = selected ? card(selected) : ''; }
-  function renderTeam(){ $('team').innerHTML = TEAM.map(rowHtml).join(''); }
+  function renderTeam(){ $('team').innerHTML = TEAM.map(rowHtml).join(''); renderLb(); }
   function renderResults(){
     var q = norm($('q').value);
     if (!q) { $('results').innerHTML = ''; $('hint').hidden = !!selected; $('hint').textContent = 'Start typing and tap your name to see your code and link.'; return; }
