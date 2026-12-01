@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG Merch Team">
 <meta property="og:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612012327">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612012327">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG Merch Team">
 <meta name="twitter:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612012327">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#0b0b0b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -139,9 +139,9 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
 .lb{display:grid;border-top:2px solid var(--ink)}
 .lb-row{display:grid;grid-template-columns:46px minmax(0,1fr) auto;column-gap:14px;row-gap:10px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hair)}
 .lb-rank{width:46px;height:46px;display:grid;place-items:center;border:2px solid var(--ink);font-weight:900;font-stretch:112%;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
-.lb-row:nth-child(1) .lb-rank{background:var(--ink);color:var(--pink)}
-.lb-row:nth-child(2) .lb-rank{background:var(--pink)}
-.lb-row:nth-child(3) .lb-rank{background:var(--pink-soft)}
+.lb-rank.lb-p1{background:var(--ink);color:var(--pink)}
+.lb-rank.lb-p2{background:var(--pink)}
+.lb-rank.lb-p3{background:var(--pink-soft)}
 .lb-who{display:grid;gap:2px;min-width:0}
 .lb-who .cd{font-weight:900;font-stretch:112%;font-size:clamp(19px,5.4vw,24px);letter-spacing:-.005em;line-height:1.05;overflow-wrap:anywhere;justify-self:start}
 .lb-who .ig{font-weight:500;font-size:14px;color:var(--ink-2);overflow-wrap:anywhere}
@@ -317,20 +317,21 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
   }
 
   /* sales leaderboard: Lauren sends the totals (merch store sales through each code); update asAt + rows, highest first */
-  var LEADERS = { asAt: 'Tue 1 Dec', rows: [['STEVEHDG', 419], ['MADISUNDG', 285], ['ANTONDG', 216]] };
+  var LEADERS = { asAt: 'Wed 2 Dec', rows: [['STEVEHDG', 508], ['MADISUNDG', 285], ['ANTONDG', 216], ['ALBYDG', 109], ['BENNYDJ', 109], ['TDYERDG', 89], ['LANKYDG', 89]] };
   /* merch credit rule, same as How it works: every $250 in sales = $50 credit, and it stacks */
   var STEP = 250, CREDIT = 50;
   var money = function(n){ return '$' + Math.round(n).toLocaleString('en-AU'); };
   function renderLb(){
     var rows = LEADERS.rows.slice().sort(function(a,b){ return b[1] - a[1]; });
     $('lb-n').textContent = 'Total sales through your code · as at ' + LEADERS.asAt.replace(/ /g, ' ');
+    var ranks = rows.map(function(r){ return 1 + rows.filter(function(x){ return x[1] > r[1]; }).length; });   /* equal totals share a place (Lauren 02/12: 109/109, 89/89) */
     $('lb').innerHTML = rows.map(function(r, i){
       var p = TEAM.filter(function(x){ return x.code === r[0]; })[0];
       var me = selected && p && selected.ig === p.ig;
       var tiers = Math.floor(r[1] / STEP), earned = tiers * CREDIT;
       var next = (tiers + 1) * STEP, toGo = next - r[1], pct = Math.round((r[1] - tiers * STEP) / STEP * 100);
       return '<div class="lb-row' + (me ? ' me' : '') + '">' +
-        '<span class="lb-rank" aria-label="Number ' + (i + 1) + '">' + (i + 1) + '</span>' +
+        '<span class="lb-rank' + (ranks[i] <= 3 ? ' lb-p' + ranks[i] : '') + '" aria-label="Number ' + ranks[i] + '">' + ranks[i] + '</span>' +
         '<div class="lb-who"><span class="cd">' + esc(r[0]) + '</span>' + (p ? '<span class="ig">@' + esc(p.ig) + '</span>' : '') + '</div>' +
         '<div class="lb-amt">' + money(r[1]) + '<small>Total sales</small></div>' +
         '<div class="lb-prog">' +
