@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG Merch Team">
 <meta property="og:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG Merch Team">
 <meta name="twitter:description" content="Dangerous Goods promoter merch team: how it works, this week&#x27;s incentive, the sales leaderboard, find your code and copy your link.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010152">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010207">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#0b0b0b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -86,6 +86,9 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
 .st-x .rung{padding:12px 12px 10px}
 .st-x .rung b{font-size:clamp(22px,7vw,30px);white-space:nowrap}
 .st-x .caps{color:var(--ink-2)}
+.wclear{display:flex;justify-content:center;margin-top:-28px}   /* sits just under the incentive box (Lauren 01/12) */
+.wclear[hidden]{display:none}
+.wclear button{font:800 13px var(--font);letter-spacing:.05em;text-transform:uppercase;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;padding:8px 6px}
 
 /* find */
 .find input{width:100%;font:600 17px var(--font);padding:15px 16px;border-radius:0;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
@@ -193,6 +196,8 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     </div>
   </section>
 
+  <div class="wclear" id="st-clear" hidden><button type="button" data-act="clear">Not your code? Click here to clear</button></div>
+
   <section class="sec" aria-labelledby="lb-h">
     <h2 id="lb-h">Sales leaderboard</h2>
     <p class="lead" id="lb-n">Total sales through your code</p>
@@ -258,7 +263,10 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
   var STORE = 'dgMerchMe';
   var saved = null;
   try { saved = localStorage.getItem(STORE); } catch(e) {}
-  var selected = TEAM.filter(function(p){ return saved && p.ig === saved; })[0] || null;
+  /* Lauren 01/12: "no discount code attached when you open" - forget any code saved before, open with none */
+  try { localStorage.removeItem(STORE); } catch(e) {}
+  saved = null;
+  var selected = null;
 
   function announce(msg){ $('announce').textContent = ''; setTimeout(function(){ $('announce').textContent = msg; }, 30); }
   function flash(btn, msg){
@@ -293,7 +301,7 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
       '<div class="tag-top"><span>DG merch team</span><span>$10 off with this code</span></div>' +
       '<div class="tag-body"><div class="who">@' + esc(p.ig) + '</div>' + body + '</div>' +
       '<div class="tag-foot"><span>Every $250 through it = $50 credit</span>' +
-        '<button class="link" type="button" data-act="remember">' + (isMe ? 'Forget me on this phone' : 'Remember me on this phone') + '</button></div>' +
+        '<button class="link" type="button" data-act="clear">Not your code? Clear</button></div>' +
     '</article>';
   }
 
@@ -336,7 +344,7 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     }).join('');
   }
 
-  function renderCard(){ $('card').innerHTML = selected ? card(selected) : ''; }
+  function renderCard(){ $('card').innerHTML = selected ? card(selected) : ''; $('st-clear').hidden = !selected; }
   function renderTeam(){ $('team').innerHTML = TEAM.map(rowHtml).join(''); renderLb(); }
   function renderResults(){
     var q = norm($('q').value);
@@ -367,6 +375,10 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     if (!selected) return;
     if (t.dataset.act === 'link') copy(selected.url, t, function(){ selectText($('card-url')); });
     if (t.dataset.act === 'code') copy(selected.code, t, function(){ selectText(document.querySelector('.tag .big')); });
+    if (t.dataset.act === 'clear') {   /* Lauren 01/12: Not your code? Click here to clear */
+      selected = null; $('q').value = ''; renderCard(); renderTeam(); renderResults(); announce('Code cleared');
+      return;
+    }
     if (t.dataset.act === 'remember') {
       var forget = saved === selected.ig;
       try { if (forget) localStorage.removeItem(STORE); else localStorage.setItem(STORE, selected.ig); } catch(err) {}
