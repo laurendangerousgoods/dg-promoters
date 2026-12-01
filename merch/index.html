@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG Merch Team">
 <meta property="og:description" content="Dangerous Goods promoter merch team: find your code, copy your link, merch credit and the next drop dates.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010049">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010049">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010147">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010147">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG Merch Team">
 <meta name="twitter:description" content="Dangerous Goods promoter merch team: find your code, copy your link, merch credit and the next drop dates.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010049">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/merch/preview.jpg?v=202612010147">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#ffffff;color:#0b0b0b}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -77,6 +77,11 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
 @keyframes pulse{50%{opacity:.25}}
 .status h3{margin:2px 0 0;font-weight:900;font-stretch:112%;font-size:clamp(24px,6.6vw,34px);line-height:.95;text-transform:uppercase;text-wrap:balance}
 .status p{margin:0;max-width:46ch;font-weight:600;font-size:14px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-2)}
+/* this week's incentive (Lauren 01/12): the usual voucher targets under the incentive, sales target big, voucher small */
+.st-x{width:100%;display:grid;justify-items:center;gap:12px;border-top:2px dashed var(--ink);margin-top:8px;padding-top:18px}
+.st-x[hidden]{display:none}
+.st-x .ladder{width:100%;text-align:left}
+.st-x .caps{color:var(--ink-2)}
 
 /* find */
 .find input{width:100%;font:600 17px var(--font);padding:15px 16px;border-radius:0;border:2px solid var(--ink);background:var(--bg);color:var(--ink)}
@@ -179,6 +184,16 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     <span class="pill" id="st-pill">Up next</span>
     <h3 id="st-h">Early access opens Wed 25 Nov, 6PM</h3>
     <p id="st-p">Sign ups get into Drop 004 a full 24 hours before everyone else, and that includes you. 40% off storewide plus free shipping.</p>
+    <div class="st-x" id="st-x" hidden>
+      <span class="caps">Plus the usual targets</span>
+      <div class="ladder" aria-label="Voucher targets">
+        <div class="rung r1"><b>$250</b><span>$50 voucher</span></div>
+        <div class="rung r2"><b>$500</b><span>$100 voucher</span></div>
+        <div class="rung r3"><b>$750</b><span>$150 voucher</span></div>
+        <div class="rung r4"><b>$1,000</b><span>$200 voucher</span></div>
+      </div>
+      <p>Every $250 in sales = $50 voucher, and it keeps stacking.</p>
+    </div>
   </section>
 
   <section class="sec" aria-labelledby="lb-h">
@@ -399,7 +414,8 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     if (now < T.early) return {bar:'Early access Wed 6PM | 40% off + free shipping', pill:'Up next', live:false, h:'Early access opens Wed 25 Nov, 6PM', p:'Sign ups get into Drop 004 a full 24 hours before everyone else, and that includes you. 40% off storewide plus free shipping.'};
     if (now < T.pub)   return {bar:'Early access 24hrs only | 40% off + free shipping', pill:'Live now', live:true, h:'Black Friday early access is live', p:'40% off storewide, plus free shipping for early access only, until Thu 26 Nov, 6PM. Get your code out there now.'};
     if (now < T.bf)    return {bar:'Black Friday | 40% off storewide ends Mon 6PM', pill:'Live now', live:true, h:'Drop 004 is open to everyone', p:'Black Friday 40% off ends Mon 30 Nov, 6PM. Lock in as many sales through your code as you can before then.'};
-    return {bar:'Drop 004 | on sale now', pill:'On sale', live:false, h:'Black Friday has ended', p:'Drop 004 stays on sale for about 2 weeks from launch, depending on how fast it sells. Keep sharing your code.'};
+    /* after Black Friday (Lauren 01/12): this week's incentive + the usual voucher targets (x) */
+    return {bar:'Drop 004 | on sale now', pill:"This week's incentive", live:true, x:true, h:'Earn $10 for every item', p:'For every item purchased through your link you will earn $10.'};
   }
   function chipFor(i, now){
     var x = DATES[i], next = DATES.filter(function(z){ return z.t && z.t > now; })[0];
@@ -413,7 +429,7 @@ h2{font-weight:900;font-stretch:112%;font-size:clamp(22px,6vw,28px);line-height:
     var now = Date.now(), ph = phase(now);
     $('bar').textContent = ph.bar;
     $('st-pill').textContent = ph.pill; $('st-pill').className = 'pill' + (ph.live ? ' live' : '');
-    $('st-h').textContent = ph.h; $('st-p').textContent = ph.p;
+    $('st-h').textContent = ph.h; $('st-p').textContent = ph.p; $('st-x').hidden = !ph.x;
     $('dates').innerHTML = DATES.map(function(x, i){
       var c = chipFor(i, now), done = c && c[0] === 'done';
       return '<div class="date' + (done ? ' done' : '') + '">' +
