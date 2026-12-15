@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG XXL Afterparty Promoters">
 <meta property="og:description" content="Dangerous Goods XXL 2027 Official Afterparties promoter leaderboard: all five cities as one team, plus a tab for each city.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150203">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150203">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150210">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150210">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG XXL Afterparty Promoters">
 <meta name="twitter:description" content="Dangerous Goods XXL 2027 Official Afterparties promoter leaderboard: all five cities as one team, plus a tab for each city.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150203">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612150210">
 <style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0e0d10;color:#f5f2f7}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -174,17 +174,43 @@ td.g{font-size:14px;font-weight:600;color:var(--good);padding-top:12px}
 .legend i{width:11px;height:11px;border-radius:2px;background:var(--c)}
 .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;border-radius:6px;padding:7px 9px;white-space:nowrap;transform:translate(-50%,-100%);z-index:5}
 
-/* this week's incentive (shows only while one is running) */
-.winc{background:var(--accent);border-color:var(--accent);color:var(--on-accent);display:grid;gap:8px}
+/* this week's incentive, top of the page (as on the city pages): accent banner, hazard placard, who has qualified */
+.winc{background:var(--accent);border-color:var(--accent);color:var(--on-accent);display:grid;gap:10px}
 .winc .label{color:var(--on-accent);opacity:.8}
-.winc .hl{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(24px,7vw,38px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
-.winc p{margin:0;font-size:14.5px;font-weight:600}
+.iplate{flex:none;width:60px;border:2px solid var(--on-accent);background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 1px var(--accent);border-radius:3px;text-align:center;font-family:var(--cond);line-height:1}
+.iplate b{display:block;font-size:22px;font-weight:700;padding:6px 0 4px;border-bottom:2px solid var(--on-accent);white-space:nowrap}
+.iplate span{display:block;font-size:9.5px;font-weight:700;letter-spacing:.08em;padding:3px 0 5px}
+.rw{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--grid)}
+.rw:first-child{border-top:0;padding-top:2px}
+.rw-b{flex:1;min-width:0;display:grid;gap:6px}
+.rw-n{font-family:var(--display);font-stretch:118%;font-weight:900;font-size:clamp(22px,6vw,32px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;overflow-wrap:anywhere}
+.rw-w{font-size:14px;font-weight:600;color:var(--ink-2)}
+.rw-r{margin:0;font-size:14px;line-height:1.4;color:var(--muted)}
+.rw-q{display:grid;gap:6px;margin-top:2px}
+.rw-q p{margin:0;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.rw-none{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;white-space:normal;font-family:var(--cond);font-weight:700;font-size:14px;letter-spacing:.03em;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+.chip small{font-family:var(--sans);font-weight:600;font-size:12px;letter-spacing:0;color:var(--ink-2)}
+.chip.win{background:var(--good-bg);border-color:transparent;color:var(--good)}
+.chip.win small{color:var(--good)}
 .tl{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
-.tl li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;background:rgba(0,0,0,.18);border-radius:8px;padding:9px 12px;font-size:15px;font-weight:600}
-.tl li b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:20px;line-height:1}
-.winc .chips{display:flex;flex-wrap:wrap;gap:6px}
-.winc .chip{font-family:var(--cond);font-weight:700;font-size:14px;background:rgba(0,0,0,.2);border-radius:99px;padding:3px 10px}
+.tl li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;background:rgba(0,0,0,.16);border-radius:8px;padding:9px 12px;font-size:15px;font-weight:600}
+.tl li b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:22px;line-height:1;white-space:nowrap}
+.wme{background:rgba(0,0,0,.16);border-radius:10px;padding:10px 12px;font-size:14.5px;display:grid;gap:6px}
+.winc .rw{border-color:rgba(0,0,0,.22)}
+.winc .iplate{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent);box-shadow:none}
+.winc .iplate b{border-color:var(--accent)}
+.winc .rw-w,.winc .rw-r,.winc .rw-q p,.winc .rw-none{color:var(--on-accent)}
+.winc .rw-r{opacity:.8}
+.winc .chip{background:rgba(0,0,0,.16);border-color:transparent;color:var(--on-accent)}
+.winc .chip small{color:var(--on-accent);opacity:.85}
 .winc .chip.ok{background:var(--on-accent);color:var(--accent)}
+.winc .chip.ok small{color:var(--accent);opacity:1}
+.winc .chip.me{outline:2px solid var(--on-accent);outline-offset:1px}
+.winc .wme .bar{background:rgba(0,0,0,.25)}
+.winc .wme .bar i{background:var(--on-accent)}
+@media (max-width:400px){.iplate{width:52px}.iplate b{font-size:19px}.rw{gap:11px}}
 
 footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
@@ -238,6 +264,11 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
     <button type="button" class="more" id="more" hidden></button>
   </section>
 
+  <section class="panel" id="won-sec" hidden aria-labelledby="won-h">
+    <div class="sec-h"><h2 id="won-h">Incentive winners</h2><p>Every afterparty incentive, newest first</p></div>
+    <div id="won"></div>
+  </section>
+
   <section class="panel" aria-labelledby="ch-h">
     <div class="sec-h"><h2 id="ch-h">Tickets per day</h2><p id="ch-sub"></p></div>
     <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="img" aria-label=""></svg><div class="tip" id="tip" hidden></div></div>
@@ -246,11 +277,11 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
 
   <footer>
     <div>A sale counts when an afterparty ticket is bought with your code. The overview adds all five afterparties together; each city tab shows that afterparty only.</div>
-    <div>Weeks run Monday 12pm to Monday 12pm; days follow Melbourne time. Something look wrong? Message the Dangerous Goods team.</div>
+    <div>Weeks run Monday to Sunday and days follow Melbourne time. Something look wrong? Message the Dangerous Goods team.</div>
   </footer>
 </div>
 
-<script id="ap-data" type="application/json">{"title":"DG XXL Afterparty Promoters","generated":"Tue 15 Dec, 12:48pm (Melbourne time)","as_of":"2026-12-15 12:48","first_day":"2026-12-03","today":"2026-12-15","cities":[{"key":"PERTH","name":"Perth","short":"PER","date":"2027-01-15","time":"22:00","theme":{"accent":"#ffc02e","accent-ink":"#ffc02e","accent-soft":"#3d2e0c","bar-soft":"#8a6a1c","on-accent":"#120f14","glow":"rgba(245,180,40,.32)"}},{"key":"SYDNEY","name":"Sydney","short":"SYD","date":"2027-01-16","time":"22:00","theme":{"accent":"#ff4d3d","accent-ink":"#ff4d3d","accent-soft":"#401512","bar-soft":"#8a2e25","on-accent":"#120f14","glow":"rgba(235,60,40,.38)"}},{"key":"BRISBANE","name":"Brisbane","short":"BNE","date":"2027-01-22","time":"22:00","theme":{"accent":"#3dd67a","accent-ink":"#3dd67a","accent-soft":"#123522","bar-soft":"#227a48","on-accent":"#120f14","glow":"rgba(50,200,110,.30)"}},{"key":"MELBOURNE","name":"Melbourne","short":"MEL","date":"2027-01-23","time":"22:00","theme":{"accent":"#a978ff","accent-ink":"#a978ff","accent-soft":"#2e1d4a","bar-soft":"#5a3f8c","on-accent":"#120f14","glow":"rgba(150,95,240,.40)"}},{"key":"ADELAIDE","name":"Adelaide","short":"ADL","date":"2027-01-24","time":"22:00","theme":{"accent":"#45a8ff","accent-ink":"#45a8ff","accent-soft":"#0f2a44","bar-soft":"#22598c","on-accent":"#120f14","glow":"rgba(60,150,245,.36)"}}],"mono":{"accent":"#f2f1f4","accent-ink":"#f2f1f4","accent-soft":"#2a282e","bar-soft":"#6d6a73","on-accent":"#0e0d10","glow":"rgba(255,255,255,.09)"},"weeks":[{"label":"Mon 30 Nov \u2013 Mon 7 Dec","start":"2026-11-30 12:00","end_ts":"2026-12-07 12:00","end_date":"2026-12-07"},{"label":"Mon 7 \u2013 Mon 14 Dec","start":"2026-12-07 12:00","end_ts":"2026-12-14 12:00","end_date":"2026-12-14"},{"label":"Mon 14 \u2013 Mon 21 Dec","start":"2026-12-14 12:00","end_ts":"2026-12-21 12:00","end_date":"2026-12-21"}],"promoters":[{"code":"DJTRAXONDG","s":[["2026-12-04 20:41",0,5]]},{"code":"LCHYDG","s":[["2026-12-03 14:04",0,1],["2026-12-03 14:16",0,1],["2026-12-03 15:03",0,1],["2026-12-03 16:23",0,1],["2026-12-04 12:12",0,1]]},{"code":"BEKKDG","s":[["2026-12-03 23:59",0,2],["2026-12-04 08:23",0,2]]},{"code":"BENNYDJ","s":[["2026-12-08 08:40",2,2]]},{"code":"CAITLYN14DG","s":[["2026-12-03 17:26",1,2]]},{"code":"KODA10DG","s":[["2026-12-03 21:28",0,1],["2026-12-08 20:04",0,1]]},{"code":"LACEYDG","s":[["2026-12-03 22:34",0,2]]},{"code":"LANADG","s":[["2026-12-10 15:23",1,2]]},{"code":"OLDDUCKRAVERSDG","s":[["2026-12-03 18:42",1,2]]},{"code":"ANTONDG","s":[["2026-12-03 15:33",0,1]]},{"code":"FELIXXDG","s":[["2026-12-13 18:02",3,1]]},{"code":"FRAZERDG","s":[["2026-12-11 11:57",2,1]]},{"code":"JAZDG","s":[["2026-12-03 16:05",0,1]]},{"code":"LANAMELBDG","s":[["2026-12-04 23:05",3,1]]},{"code":"LREXDG","s":[["2026-12-14 20:18",2,1]]},{"code":"NICKYDG","s":[["2026-12-05 00:26",3,1]]},{"code":"STEVEHDG","s":[["2026-12-03 17:09",3,1]]},{"code":"WINGSDG","s":[["2026-12-03 17:21",3,1]]}],"incentives":[]}</script>
+<script id="ap-data" type="application/json">{"title":"DG XXL Afterparty Promoters","generated":"Tue 15 Dec, 12:48pm (Melbourne time)","as_of":"2026-12-15 12:48","first_day":"2026-12-03","today":"2026-12-15","cities":[{"key":"PERTH","name":"Perth","short":"PER","date":"2027-01-15","time":"22:00","theme":{"accent":"#ffc02e","accent-ink":"#ffc02e","accent-soft":"#3d2e0c","bar-soft":"#8a6a1c","on-accent":"#120f14","glow":"rgba(245,180,40,.32)"}},{"key":"SYDNEY","name":"Sydney","short":"SYD","date":"2027-01-16","time":"22:00","theme":{"accent":"#ff4d3d","accent-ink":"#ff4d3d","accent-soft":"#401512","bar-soft":"#8a2e25","on-accent":"#120f14","glow":"rgba(235,60,40,.38)"}},{"key":"BRISBANE","name":"Brisbane","short":"BNE","date":"2027-01-22","time":"22:00","theme":{"accent":"#3dd67a","accent-ink":"#3dd67a","accent-soft":"#123522","bar-soft":"#227a48","on-accent":"#120f14","glow":"rgba(50,200,110,.30)"}},{"key":"MELBOURNE","name":"Melbourne","short":"MEL","date":"2027-01-23","time":"22:00","theme":{"accent":"#a978ff","accent-ink":"#a978ff","accent-soft":"#2e1d4a","bar-soft":"#5a3f8c","on-accent":"#120f14","glow":"rgba(150,95,240,.40)"}},{"key":"ADELAIDE","name":"Adelaide","short":"ADL","date":"2027-01-24","time":"22:00","theme":{"accent":"#45a8ff","accent-ink":"#45a8ff","accent-soft":"#0f2a44","bar-soft":"#22598c","on-accent":"#120f14","glow":"rgba(60,150,245,.36)"}}],"mono":{"accent":"#f2f1f4","accent-ink":"#f2f1f4","accent-soft":"#2a282e","bar-soft":"#6d6a73","on-accent":"#0e0d10","glow":"rgba(255,255,255,.09)"},"week_hour":0,"weeks":[{"label":"Mon 30 Nov \u2013 Sun 6 Dec","start":"2026-11-30 00:00","end_ts":"2026-12-07 00:00","end_date":"2026-12-07"},{"label":"Mon 7 \u2013 Sun 13 Dec","start":"2026-12-07 00:00","end_ts":"2026-12-14 00:00","end_date":"2026-12-14"},{"label":"Mon 14 \u2013 Sun 20 Dec","start":"2026-12-14 00:00","end_ts":"2026-12-21 00:00","end_date":"2026-12-21"}],"promoters":[{"code":"DJTRAXONDG","s":[["2026-12-04 20:41",0,5]]},{"code":"LCHYDG","s":[["2026-12-03 14:04",0,1],["2026-12-03 14:16",0,1],["2026-12-03 15:03",0,1],["2026-12-03 16:23",0,1],["2026-12-04 12:12",0,1]]},{"code":"BEKKDG","s":[["2026-12-03 23:59",0,2],["2026-12-04 08:23",0,2]]},{"code":"BENNYDJ","s":[["2026-12-08 08:40",2,2]]},{"code":"CAITLYN14DG","s":[["2026-12-03 17:26",1,2]]},{"code":"KODA10DG","s":[["2026-12-03 21:28",0,1],["2026-12-08 20:04",0,1]]},{"code":"LACEYDG","s":[["2026-12-03 22:34",0,2]]},{"code":"LANADG","s":[["2026-12-10 15:23",1,2]]},{"code":"OLDDUCKRAVERSDG","s":[["2026-12-03 18:42",1,2]]},{"code":"ANTONDG","s":[["2026-12-03 15:33",0,1]]},{"code":"FELIXXDG","s":[["2026-12-13 18:02",3,1]]},{"code":"FRAZERDG","s":[["2026-12-11 11:57",2,1]]},{"code":"JAZDG","s":[["2026-12-03 16:05",0,1]]},{"code":"LANAMELBDG","s":[["2026-12-04 23:05",3,1]]},{"code":"LREXDG","s":[["2026-12-14 20:18",2,1]]},{"code":"NICKYDG","s":[["2026-12-05 00:26",3,1]]},{"code":"STEVEHDG","s":[["2026-12-03 17:09",3,1]]},{"code":"WINGSDG","s":[["2026-12-03 17:21",3,1]]}],"incentives":[{"id":"2026-12-21-cash3","name":"$50 cash bonus","rule":"Make 3 afterparty sales this week and earn a $50 cash bonus. Sales across all five afterparties count together.","city":"ALL","starts":"2026-12-14 00:00","ends":"2026-12-21 00:00","tiers":[{"min":3,"reward":"$50 cash bonus"}],"source":"Lauren 15/12","added":"Lauren 15/12 1:08pm Melbourne: 'if anyone makes 3 sales this week = $50 CASH BONUS - put a bit on the promoter dashboard'. Week Mon 14 - Sun 20 Dec, midnight to midnight Melbourne; a promoter's afterparty sales in every city add up (collective team). On top of the standing 5 sales = 1 free ticket."}]}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('ap-data').textContent);
@@ -308,7 +339,7 @@ function renderTop(){
   $('#sub').textContent = c ? 'Official Afterparty · ' + evLab(c) : 'Official Afterparties · five cities, one team';
   $('#plate-n').textContent = P.filter(p => val(p, 'week', CUR) > 0).length;
   $('#upd').textContent = 'Updated ' + D.generated;
-  $('#wkline').textContent = 'This week: ' + W[CUR].label + ', 12pm to 12pm';
+  $('#wkline').textContent = 'This week: ' + W[CUR].label + (D.week_hour ? ', 12pm to 12pm' : '');
   $('#views').innerHTML = [{key: 'ALL', name: 'All cities', theme: D.mono}].concat(C).map(x => `<button type="button" data-v="${x.key}" aria-pressed="${S.v === x.key}" style="--c:${x.theme.accent}"><i></i>${esc(x.name)}</button>`).join('');
   $('#codes').innerHTML = P.map(p => `<option value="${esc(p.code)}">`).join('');
   document.title = (c ? c.name + ' ' : '') + D.title.replace('DG XXL ', 'DG XXL ');
@@ -320,7 +351,7 @@ function renderTiles(){
   const wtot = wk.reduce((t, x) => t + x.v, 0), top = sell.filter(x => x.rank === 1), c = S.v === 'ALL' ? null : cityOf(S.v);
   $('#tiles').innerHTML = `
     <div class="hero"><span class="label">Promoter tickets</span><span class="v num">${fmt(tot)}</span><span class="d">${c ? 'for the ' + esc(c.name) + ' afterparty' : 'across all five afterparties'}</span></div>
-    <div><span class="label">This week so far</span><span class="v num">${fmt(wtot)}</span><span class="d">since ${esc(dayLab(W[CUR].start.slice(0, 10)))}, 12pm</span></div>
+    <div><span class="label">This week so far</span><span class="v num">${fmt(wtot)}</span><span class="d">since ${esc(dayLab(W[CUR].start.slice(0, 10)))}${D.week_hour ? ', 12pm' : ''}</span></div>
     <div><span class="label">Promoters selling</span><span class="v num">${sell.length}</span><span class="d">${wk.filter(x => x.v > 0).length} sold this week</span></div>
     <div><span class="label">Top promoter</span><span class="v code">${top.length ? topLab(top) : '—'}</span><span class="d">${top.length ? top[0].v + ' ticket' + (top[0].v === 1 ? '' : 's') + (top.length > 1 ? ' each · ' + top.length + ' tied' : '') : 'First sale takes #1'}</span></div>`;
 }
@@ -346,20 +377,47 @@ function renderCities(){
     <div class="share" aria-hidden="true">${C.map((x, i) => tots[i] ? `<i style="width:${(100 * tots[i] / grand).toFixed(2)}%;background:${i === ci ? x.theme.accent : 'var(--bar-dim)'};${i === ci ? '' : 'opacity:.9;box-shadow:inset -1px 0 0 var(--surface)'}"></i>` : '').join('')}</div>`;
 }
 
-// ---- incentive running now (from the config; tickets across all afterparties unless it names one city)
+// ---- incentives (afterparty_config.json): tickets across all five afterparties unless one names a city
+const addDays = (x, n) => { const t = new Date(x + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+function incWin(x){
+  const sd = x.starts.slice(0, 10), et = x.ends.slice(11, 16), ed = et === '00:00' ? addDays(x.ends.slice(0, 10), -1) : x.ends.slice(0, 10);
+  const a = dayLab(sd).split(' '), b = dayLab(ed).split(' ');
+  return a[0] + ' ' + a[1] + (a[2] !== b[2] ? ' ' + a[2] : '') + ' – ' + dayLab(ed) + (et !== '00:00' ? ' ' + timeLab(et) : '');
+}
+const incTiers = x => (x.tiers || []).slice().sort((a, b) => a.min - b.min);
+const incCity = x => x.city && x.city !== 'ALL' ? ciOf(x.city) : -1;
+const incCounts = x => { const ci = incCity(x); return Object.fromEntries(P.map(p => [p.code, sum(p, s => (ci < 0 || s.ci === ci) && s.t >= x.starts && s.t < x.ends)])); };
+const running = () => (D.incentives || []).filter(x => x.starts <= D.as_of && D.as_of < x.ends);
+const plateOf = x => { const t = incTiers(x); return t.length && t[0].min > 1 ? [t[0].min + '+', 'SALES'] : ['ALL', 'SALES']; };
+function progress(x, n){ const tiers = incTiers(x), next = tiers.find(t => n < t.min), got = tiers.filter(t => n >= t.min).pop(), goal = next ? next.min : tiers[tiers.length - 1].min;
+  return {next, got, goal, pct: Math.min(100, Math.round(100 * n / goal)), msg: next ? (next.min - n) + ' more sale' + (next.min - n === 1 ? '' : 's') + ' for ' + next.reward : 'Qualified ✓ ' + got.reward}; }
 function renderInc(){
-  const now = D.as_of, el = $('#winc');
-  const run = (D.incentives || []).filter(x => x.starts <= now && now < x.ends);
+  const el = $('#winc'), run = running();
   if (!run.length){ el.hidden = true; el.innerHTML = ''; return; }
-  el.innerHTML = run.map(x => {
-    const tiers = (x.tiers || []).slice().sort((a, b) => a.min - b.min), mn = tiers.length ? tiers[0].min : 1, ci = x.city && x.city !== 'ALL' ? ciOf(x.city) : -1;
-    const cnt = P.map(p => [p.code, sum(p, s => (ci < 0 || s.ci === ci) && s.t >= x.starts && s.t < x.ends)]).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1]);
-    const q = cnt.filter(z => z[1] >= mn), close = cnt.filter(z => z[1] < mn).slice(0, 6);
-    return `<span class="label">This week's incentive${ci >= 0 ? ' · ' + esc(C[ci].name) : ' · all afterparties'}</span><div class="hl">${esc(x.name)}</div>${x.rule ? `<p>${esc(x.rule)}</p>` : ''}
-      ${tiers.length ? `<ul class="tl">${tiers.map(t => `<li><span>${t.min}+ sales</span><b>${esc(t.reward)}</b></li>`).join('')}</ul>` : ''}
-      ${q.length ? `<p>Qualified so far (${q.length})</p><div class="chips">${q.map(z => `<span class="chip ok">${esc(z[0])} ${z[1]}</span>`).join('')}</div>` : `<p>Nobody has hit ${mn} yet. Be the first!</p>`}
-      ${close.length ? `<p>On the way</p><div class="chips">${close.map(z => `<span class="chip">${esc(z[0])} ${z[1]} · ${mn - z[1]} to go</span>`).join('')}</div>` : ''}`; }).join('<hr style="border:0;border-top:1px solid rgba(0,0,0,.2);width:100%;margin:6px 0">');
+  el.innerHTML = `<span class="label">This week's incentive · ${run.some(x => incCity(x) < 0) ? 'all afterparties' : esc(C[incCity(run[0])].name)}</span><div>` + run.map(x => {
+    const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, cnt = incCounts(x), [pb, pt] = plateOf(x);
+    const rows = Object.entries(cnt).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const q = rows.filter(z => z[1] >= mn), close = rows.filter(z => z[1] < mn).slice(0, 8);
+    let mine = '';
+    if (S.me){ const n = cnt[S.me] || 0, g = progress(x, n);
+      mine = `<div class="wme"><b>${esc(S.me)}: ${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales so far this week</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }
+    return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b">
+      <div class="rw-n">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}${incCity(x) < 0 ? ' · every city counts' : ''}</div>
+      ${tiers.length ? `<ul class="tl">${tiers.map(t => `<li><span>${t.min}+ afterparty sales this week</span><b>${esc(t.reward)}</b></li>`).join('')}</ul>` : ''}
+      ${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}${mine}
+      <div class="rw-q">${q.length ? `<p>Qualified so far (${q.length})</p><div class="chips">${q.map(z => `<span class="chip ok ${z[0] === S.me ? 'me' : ''}">${esc(z[0])} <small>${z[1]} sales ✓</small></span>`).join('')}</div>` : `<span class="rw-none">Nobody has hit ${mn} yet. Be the first!</span>`}
+      ${close.length ? `<p>On the way</p><div class="chips">${close.map(z => `<span class="chip ${z[0] === S.me ? 'me' : ''}">${esc(z[0])} <small>${z[1]} sale${z[1] === 1 ? '' : 's'} · ${mn - z[1]} to go</small></span>`).join('')}</div>` : ''}</div>
+    </div></div>`; }).join('') + '</div>';
   el.hidden = false;
+}
+function renderWon(){
+  const fin = (D.incentives || []).filter(x => x.ends <= D.as_of).sort((a, b) => b.ends.localeCompare(a.ends)), sec = $('#won-sec');
+  if (!fin.length){ sec.hidden = true; return; }
+  $('#won').innerHTML = fin.map(x => { const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, [pb, pt] = plateOf(x);
+    const w = Object.entries(incCounts(x)).filter(z => z[1] >= mn).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b"><div class="rw-n" style="font-size:17px">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}</div>${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}
+      <div class="rw-q">${w.length ? `<p>${w.length} winner${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${z[1]} sales${tiers.length > 1 ? ' · ' + esc(progress(x, z[1]).got.reward) : ''}</small></span>`).join('')}</div>` : '<span class="rw-none">Nobody qualified this time</span>'}</div></div></div>`; }).join('');
+  sec.hidden = false;
 }
 
 // ---- my numbers
@@ -381,6 +439,7 @@ function renderMe(){
       <div><span class="label">${c ? esc(c.name) + ' afterparty' : 'All afterparties'}</span><span class="v num">${fmt(al.v)}</span><span class="rk">${rk(al)}</span></div>
       <div><span class="label">This week</span><span class="v num">${fmt(wk.v)}</span><span class="rk">${wk.rank ? '#' + wk.rank + ' this week' : 'No sales yet this week'}</span></div>
     </div>
+    ${running().map(x => { const n = incCounts(x)[p.code] || 0, g = progress(x, n); return `<div class="nudge"><span class="label">${esc(x.name)} · ${esc(incWin(x))}</span><b>${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales this week${incCity(x) < 0 ? ', every city counts' : ''}</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }).join('')}
     <div class="nudge">${nudge}${c ? `<span class="muted" style="font-size:13.5px">All afterparties: ${fmt(team.v)} ticket${team.v === 1 ? '' : 's'}${team.rank ? ', #' + team.rank + ' across the team' : ''}.</span>` : ''}</div>
     <h3 style="margin:14px 0 0">Your sales by city</h3>
     <div class="split">${C.map((x, i) => `<div class="r ${c && c.key === x.key ? 'on' : ''}"><span style="color:${x.theme.accent}">${esc(x.name)}</span><div class="bar"><i style="width:${Math.round(100 * sp[i] / mx)}%;background:${x.theme.accent}"></i></div><b class="num">${sp[i]}</b></div>`).join('')}</div>`;
@@ -423,7 +482,7 @@ function renderLB(){
       <td class="t num">${fmt(x.v)}</td>
       <td class="g num">${(() => { const n = val(x.p, 'week', CUR); return n ? '+' + n : '–'; })()}</td></tr>`).join('');
   const none = S.m === 'day' ? 'No sales on this day.' : S.m === 'week' && S.i === CUR ? 'No sales yet this week. First one takes #1.' : 'No sales yet. First one takes #1.';
-  $('#lb').innerHTML = `<colgroup><col class="rk"><col><col class="n"><col class="s"></colgroup><thead><tr><th class="l">#</th><th class="l">Code${S.v === 'ALL' ? ' · by city' : ''}</th><th>Tickets</th><th title="Tickets since this week started, Monday 12pm">This week</th></tr></thead><tbody>${rows || `<tr><td colspan="4" class="l muted" style="padding:14px 6px;white-space:normal">${none}</td></tr>`}</tbody>`;
+  $('#lb').innerHTML = `<colgroup><col class="rk"><col><col class="n"><col class="s"></colgroup><thead><tr><th class="l">#</th><th class="l">Code${S.v === 'ALL' ? ' · by city' : ''}</th><th>Tickets</th><th title="Tickets this week so far">This week</th></tr></thead><tbody>${rows || `<tr><td colspan="4" class="l muted" style="padding:14px 6px;white-space:normal">${none}</td></tr>`}</tbody>`;
   const rest = b.length - sell.length, more = $('#more');
   more.hidden = !rest;
   more.textContent = S.all ? 'Show only promoters with sales' : `Show all ${b.length} afterparty promoters`;
@@ -459,7 +518,7 @@ function renderChart(){
   svg.onmouseleave = () => { $('#tip').hidden = true; };
 }
 
-function renderAll(){ applyTheme(); renderTop(); renderInc(); renderTiles(); renderCities(); renderMe(); renderLB(); renderChart(); }
+function renderAll(){ applyTheme(); renderTop(); renderInc(); renderTiles(); renderCities(); renderMe(); renderLB(); renderWon(); renderChart(); }
 function setView(v){
   if (v !== 'ALL' && !cityOf(v)) v = 'ALL';
   S.v = v; S.i = M[S.m].def; S.all = false; renderAll();
@@ -467,13 +526,13 @@ function setView(v){
 }
 function setMe(code, fromUser){
   const msg = $('#find-msg');
-  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type the promo code you share with your crew to see your afterparty sales, rank and city split.'; renderMe(); renderLB(); return; }
+  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type the promo code you share with your crew to see your afterparty sales, rank and city split.'; renderInc(); renderMe(); renderLB(); return; }
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!c) return;
   const hit = byCode[c];
   if (!hit){ msg.textContent = `No afterparty sales on ${c} yet. Check the spelling, or it will appear here after its first sale.`; return; }
   S.me = hit.code; $('#code-in').value = hit.code; msg.textContent = 'Showing your numbers.';
-  renderMe(); renderLB();
+  renderInc(); renderMe(); renderLB();
   if (fromUser) $('#me').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
 
