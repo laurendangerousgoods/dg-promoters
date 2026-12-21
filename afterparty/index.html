@@ -12,8 +12,8 @@
 <meta property="og:title" content="DG XXL Afterparty Promoters">
 <meta property="og:description" content="Dangerous Goods XXL 2027 Official Afterparties promoter leaderboard: all five cities as one team, plus a tab for each city.">
 <meta property="og:url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/">
-<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210013">
-<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210013">
+<meta property="og:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210057">
+<meta property="og:image:secure_url" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210057">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DG XXL Afterparty Promoters">
 <meta name="twitter:description" content="Dangerous Goods XXL 2027 Official Afterparties promoter leaderboard: all five cities as one team, plus a tab for each city.">
-<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210013">
+<meta name="twitter:image" content="https://laurendangerousgoods.github.io/dg-promoters/afterparty/preview.jpg?v=202612210057">
 <style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0e0d10;color:#f5f2f7}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 </head>
 <body>
@@ -213,6 +213,25 @@ td.g{font-size:14px;font-weight:600;color:var(--good);padding-top:12px}
 .winc .wme .bar i{background:var(--on-accent)}
 @media (max-width:400px){.iplate{width:52px}.iplate b{font-size:19px}.rw{gap:11px}}
 
+/* last week at a glance (Lauren 21/12: same as the "Last week in" section on the XXL city pages) */
+.review{border:2px solid var(--accent)}
+.rv-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.rv-stats>div{background:var(--surface);padding:12px 14px;display:grid;gap:2px;align-content:start;min-width:0}
+.rv-stats .v{font-weight:700;font-size:30px;line-height:1.05;overflow-wrap:anywhere}
+.rv-stats .v.code{font-size:24px}
+.rv-stats .d{font-size:13px;color:var(--ink-2)}
+@media (max-width:460px){.rv-stats{grid-template-columns:minmax(0,1fr)}}
+.rv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media (max-width:560px){.rv-grid{grid-template-columns:minmax(0,1fr)}}
+.rv-grid>div{min-width:0}
+.podium{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.podium li{display:flex;align-items:center;gap:10px;font-size:15px}
+.podium li b{margin-left:auto}
+.allsell col.n{width:78px}
+.earned{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.earned .chip{font-size:12.5px;padding:2px 8px}
+.review select{font:500 16px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
+.review .rw{padding:10px 0}
 footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
 </style>
@@ -240,6 +259,8 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
     <div class="share" id="share" aria-hidden="true"></div>
   </section>
   <section class="panel" id="city-sec" hidden></section>
+
+  <section class="panel review" id="last-sec" hidden aria-labelledby="last-h"></section>
 
   <section class="panel find" aria-label="Find your code">
     <label for="code-in">Find your code</label>
@@ -424,14 +445,57 @@ function renderInc(){
 function renderWon(){
   const fin = (D.incentives || []).filter(x => x.ends <= D.as_of).sort((a, b) => b.ends.localeCompare(a.ends)), sec = $('#won-sec');
   if (!fin.length){ sec.hidden = true; return; }
-  $('#won').innerHTML = fin.map(x => { const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, [pb, pt] = plateOf(x);
+  $('#won').innerHTML = fin.map(wonRow).join('');
+  sec.hidden = false;
+}
+function wonRow(x){ { const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, [pb, pt] = plateOf(x);
     const w = Object.entries(incCounts(x)).filter(z => z[1] >= mn).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     if (isPer(x)) { const tot = w.reduce((t, z) => t + z[1], 0);
       return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b"><div class="rw-n" style="font-size:17px">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}</div>${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}
       <div class="rw-q">${w.length ? `<p>${esc(unitN(x, tot))} earned · ${w.length} promoter${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${esc(unitN(x, z[1]))}</small></span>`).join('')}</div>` : `<span class="rw-none">No ${esc(x.units || 'drink cards')} earned this time</span>`}</div></div></div>`; }
     return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b"><div class="rw-n" style="font-size:17px">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}</div>${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}
-      <div class="rw-q">${w.length ? `<p>${w.length} winner${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${z[1]} sales${tiers.length > 1 ? ' · ' + esc(progress(x, z[1]).got.reward) : ''}</small></span>`).join('')}</div>` : '<span class="rw-none">Nobody qualified this time</span>'}</div></div></div>`; }).join('');
-  sec.hidden = false;
+      <div class="rw-q">${w.length ? `<p>${w.length} winner${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${z[1]} sales${tiers.length > 1 ? ' · ' + esc(progress(x, z[1]).got.reward) : ''}</small></span>`).join('')}</div>` : '<span class="rw-none">Nobody qualified this time</span>'}</div></div></div>`; }
+}
+
+// ---- last week at a glance (Lauren 21/12: "need the afterparty page to have the same LAST WEEK AT A GLANCE section" as the city pages)
+const DONE = W.map((w, i) => i).filter(i => W[i].end_ts <= D.as_of);
+const RDEF = DONE.length ? DONE[DONE.length - 1] : -1;
+S.rw = RDEF;
+function renderLast(){
+  const el = $('#last-sec'), RW = S.rw;
+  if (RW < 0){ el.hidden = true; return; }
+  const c = S.v === 'ALL' ? null : cityOf(S.v);
+  const b = board('week', RW), sell = b.filter(x => x.v > 0), tot = sell.reduce((t, x) => t + x.v, 0);
+  const prev = RW > 0 ? board('week', RW - 1).reduce((t, x) => t + x.v, 0) : 0, diff = tot - prev;
+  const top = sell.filter(x => x.rank === 1);
+  const firstIn = p => p.s.filter(inView).reduce((m, x) => !m || x.t < m ? x.t : m, null);
+  const fresh = sell.filter(x => { const f = firstIn(x.p); return f && f >= W[RW].start && f < W[RW].end_ts; });
+  const cumAt = i => ranked(P.map(p => ({p, v: sum(p, x => inView(x) && x.w <= i)})));
+  let climb = null;
+  if (RW > 0){ const before = Object.fromEntries(cumAt(RW - 1).map(x => [x.p.code, x.rank]));
+    cumAt(RW).forEach(x => { const was = before[x.p.code]; if (x.rank && was && was - x.rank > 0 && (!climb || was - x.rank > climb.d)) climb = {code: x.p.code, d: was - x.rank, now: x.rank}; }); }
+  const wins = (D.incentives || []).filter(x => x.ends > W[RW].start && x.ends <= W[RW].end_ts && x.ends <= D.as_of);
+  const won = {};
+  wins.forEach(x => { const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1;
+    Object.entries(incCounts(x)).forEach(([k, n]) => { if (n >= mn) (won[k] = won[k] || []).push(isPer(x) ? unitN(x, n) : tiers.length > 1 ? progress(x, n).got.reward : (tiers[0] || {}).reward || x.name); }); });
+  const medal = r => `<span class="rkb ${r <= 3 ? 'r' + r : ''}">${r}</span>`;
+  const pick = DONE.length > 1 ? `<select id="rv-wk" aria-label="Choose the week">${DONE.slice().reverse().map(i => `<option value="${i}" ${i === RW ? 'selected' : ''}>${i === RDEF ? 'Last week · ' : ''}${esc(W[i].label)}</option>`).join('')}</select>` : '';
+  el.innerHTML = `<div class="sec-h"><h2 id="last-h">${RW === RDEF ? 'Last week' : 'Week'} at a glance</h2>${pick}</div>
+    <p class="muted" style="margin:-6px 0 12px;font-size:13.5px">${esc(W[RW].label)} · ${c ? esc(c.name) + ' afterparty only' : 'all five afterparties together'}</p>
+    <div class="rv-stats">
+      <div><span class="label">Team tickets</span><span class="v num">${fmt(tot)}</span><span class="d">${RW > 0 ? (diff >= 0 ? '+' : '−') + fmt(Math.abs(diff)) + ' on the week before' : 'first week on sale'}</span></div>
+      <div><span class="label">Top performer</span><span class="v code">${top.length ? topLab(top) : '—'}</span><span class="d">${top.length ? top[0].v + ' ticket' + (top[0].v === 1 ? '' : 's') + (top.length > 1 ? ' each' : '') : 'No sales'}</span></div>
+      <div><span class="label">Promoters selling</span><span class="v num">${sell.length}</span><span class="d">${fresh.length ? fresh.length + ' new on the board' : 'no new codes'}</span></div>
+    </div>
+    <div class="rv-grid">
+      <div><h3>Top sellers of the week</h3><ol class="podium">${sell.filter(x => x.rank <= 3).slice(0, 5).map(x => `<li>${medal(x.rank)}<span class="code">${esc(x.p.code)}</span><b class="num">${x.v}</b></li>`).join('') || '<li class="muted">No sales that week</li>'}</ol></div>
+      <div><h3>New on the board</h3><div class="chips">${fresh.map(x => `<span class="chip">${esc(x.p.code)} <small>${x.v}</small></span>`).join('') || '<span class="muted" style="font-size:14px">No first-time sellers that week</span>'}</div>
+        ${climb ? `<h3 style="margin-top:12px">Biggest climber, all time</h3><div class="chips"><span class="chip">${esc(climb.code)} <small>▲ ${climb.d} to #${climb.now}</small></span></div>` : ''}</div>
+    </div>
+    <div style="margin-top:14px"><h3>Incentive winners</h3>${wins.length ? `<div>${wins.map(wonRow).join('')}</div>` : '<div class="muted" style="font-size:14px">No incentive was set for this week.</div>'}</div>
+    <div style="margin-top:14px"><h3>Everyone who sold ${RW === RDEF ? 'last week' : 'that week'} (${sell.length})</h3>${sell.length ? `<div class="tbl"><table class="allsell"><colgroup><col class="rk"><col><col class="n"></colgroup><thead><tr><th class="l">#</th><th class="l">Code · incentives earned</th><th>Tickets</th></tr></thead><tbody>${sell.map(x => `<tr class="${x.p.code === S.me ? 'mine' : ''}"><td class="l">${medal(x.rank)}</td><td class="l c"><span class="code">${esc(x.p.code)}</span>${x.p.code === S.me ? '<span class="you">YOU</span>' : ''}${(won[x.p.code] || []).length ? `<div class="earned">${won[x.p.code].map(r => `<span class="chip win">${esc(r)}</span>`).join('')}</div>` : ''}${S.v === 'ALL' ? cps(x.p, M.week.f(RW)) : ''}</td><td class="t num">${x.v}</td></tr>`).join('')}</tbody></table></div>` : '<div class="muted" style="font-size:14px">No sales that week.</div>'}</div>`;
+  el.hidden = false;
+  const sel = $('#rv-wk'); if (sel) sel.addEventListener('change', e => { S.rw = +e.target.value; renderLast(); });
 }
 
 // ---- my numbers
@@ -532,7 +596,7 @@ function renderChart(){
   svg.onmouseleave = () => { $('#tip').hidden = true; };
 }
 
-function renderAll(){ applyTheme(); renderTop(); renderInc(); renderTiles(); renderCities(); renderMe(); renderLB(); renderWon(); renderChart(); }
+function renderAll(){ applyTheme(); renderTop(); renderInc(); renderTiles(); renderCities(); renderLast(); renderMe(); renderLB(); renderWon(); renderChart(); }
 function setView(v){
   if (v !== 'ALL' && !cityOf(v)) v = 'ALL';
   S.v = v; S.i = M[S.m].def; S.all = false; renderAll();
@@ -540,13 +604,13 @@ function setView(v){
 }
 function setMe(code, fromUser){
   const msg = $('#find-msg');
-  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type the promo code you share with your crew to see your afterparty sales, rank and city split.'; renderInc(); renderMe(); renderLB(); return; }
+  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type the promo code you share with your crew to see your afterparty sales, rank and city split.'; renderInc(); renderLast(); renderMe(); renderLB(); return; }
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!c) return;
   const hit = byCode[c];
   if (!hit){ msg.textContent = `No afterparty sales on ${c} yet. Check the spelling, or it will appear here after its first sale.`; return; }
   S.me = hit.code; $('#code-in').value = hit.code; msg.textContent = 'Showing your numbers.';
-  renderInc(); renderMe(); renderLB();
+  renderInc(); renderLast(); renderMe(); renderLB();
   if (fromUser) $('#me').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
 
