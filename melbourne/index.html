@@ -268,7 +268,7 @@ details.older[open] summary{margin-bottom:4px}
 .winc .rw-none{color:var(--on-accent);opacity:.85}
 @media (max-width:400px){.iplate{width:52px}.iplate b{font-size:19px}.rw{gap:11px}.rw-n{font-size:15.5px}}
 /* tabs (Lauren 09/11, set up in another chat) */ /*LAUREN-0911*/
-.tabs{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.6)}
+.tabs{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.6)}
 .tabs button{font:700 14px/1.15 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:0;border-radius:9px;padding:10px 6px;cursor:pointer;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .tabs button:hover{color:var(--ink);background:var(--surface-2)}
 .tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
@@ -286,59 +286,59 @@ details.older[open] summary{margin-bottom:4px}
 .tl-grid li{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:flex-start;gap:3px;padding:9px 10px;min-width:0}
 .tl-grid li span{font-size:13px;font-weight:600;opacity:.9}
 .wsoon{margin:0;font-size:13.5px;font-weight:600;opacity:.9}
-/* ---- rest of campaign incentives, top of the page (Lauren 30/12: her promoter game plan) ---- */
-.roc{border:2px solid var(--accent);display:grid;gap:14px}
-.roc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.roc-top>div:first-child{min-width:0;display:grid;gap:4px}
+/* ---- rest of campaign incentives (Lauren 30/12: her promoter game plan; 10:24am "smaller, more compact ... easy to read at a quick glance"; picked option B: in its own first tab, "Revised campaign targets") ----
+   three columns side by side = the three levels; inside each, numbered steps = sales from Tue 22 Dec -> reward. Lists and payout details fold away. */
+.roc{border:2px solid var(--accent);display:grid;gap:10px;padding:14px}
+.roc-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.roc-top>div:first-child{min-width:0;display:grid;gap:3px}
 .roc .label{color:var(--accent-ink)}
-.roc-t{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(21px,5.6vw,30px);line-height:1;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance;margin:0}
-.roc-day{width:74px}
-.roc-day b{font-size:20px;padding:6px 0 4px;white-space:nowrap}
-.roc-i{margin:0;font-size:15px;color:var(--ink-2)}
-.roc-k{margin:0;font-family:var(--cond);font-weight:600;font-size:15px;letter-spacing:.02em;line-height:1.3}
-.roc-k b{font-weight:700;color:var(--ink)}
-.rg{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:14px;display:grid;gap:12px;min-width:0}
-.rg.hi{border:2px solid var(--accent)}
-.rg.mine{box-shadow:0 0 0 2px var(--ink) inset}
-.rg-main{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px 16px;align-items:center}
-@media (max-width:560px){.rg-main{grid-template-columns:minmax(0,1fr)}}
-.rg-l{display:grid;gap:3px;min-width:0}
-.rg-n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(26px,7vw,32px);line-height:1;text-transform:uppercase;color:var(--accent-ink);white-space:nowrap}
-.rg-s{font-size:14px;color:var(--ink-2)}
-.rg-b{justify-self:start;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:2px 10px}
-.rg-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px 12px}
-.rg-steps li{display:grid;justify-items:center;align-content:start;gap:6px;text-align:center;min-width:0}
-.rg-steps .iplate{width:56px}
-.rg-steps .rr{font-family:var(--display);font-stretch:100%;font-weight:800;font-size:12.5px;line-height:1.1;text-transform:uppercase;overflow-wrap:normal;word-break:normal;hyphens:none}
-.rg-steps li.last .rr{color:var(--accent-ink)}
-.rg-steps li.got .iplate{background:var(--good);border-color:var(--good);box-shadow:none}
-.rg-steps li.got .rr::after{content:" ✓";color:var(--good)}
-.rg-note{margin:0;font-family:var(--cond);font-weight:700;font-size:16px;letter-spacing:.02em}
-.rg-q{display:grid;gap:6px;padding-top:10px;border-top:1px solid var(--grid)}
-.rg-q p{margin:4px 0 0;font-size:13px;font-weight:600;color:var(--ink-2)}
-.rg-q p:first-child{margin-top:0}
-.rg .chip{max-width:100%;white-space:normal}
-.roc-me{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:grid;gap:5px;font-size:14.5px}
-.roc-me b{font-size:17px}
-.roc-me .bar{margin-top:2px}
-.roc-more{border:1px solid var(--accent);border-radius:10px;padding:12px 14px;font-size:14.5px;background:var(--accent-soft)}
-.roc-pay{display:grid;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
-.roc-pay h3{margin:0}
-.roc-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:560px){.roc-steps{grid-template-columns:minmax(0,1fr)}}
-.roc-steps>div{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:3px;align-content:start;min-width:0}
-.roc-steps .label{color:var(--accent-ink)}
-.roc-steps b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:14.5px;line-height:1.15;text-transform:uppercase}
-.roc-steps span{font-size:13.5px;color:var(--ink-2)}
-.roc-payout{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 14px;background:var(--surface-2);border:1px solid var(--accent);border-radius:10px;padding:12px 14px}
-.roc-payout p{margin:0;font-weight:700;font-size:15px;flex:1 1 220px}
-.roc-rates{display:flex;flex-wrap:wrap;gap:8px}
-.roc-rates div{background:var(--bg);border-radius:8px;padding:7px 12px;text-align:center;display:grid;gap:1px}
-.roc-rates b{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:22px;line-height:1;color:var(--accent-ink)}
-.roc-rates span{font-family:var(--cond);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.roc-qr{margin:0;font-size:13.5px;color:var(--ink-2)}
-.roc-qr b{color:var(--ink)}
-.roc-qr a{color:var(--accent-ink)}
+.roc-t{font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(17px,4.8vw,22px);line-height:1.05;text-transform:uppercase;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.roc-day{width:58px}
+.roc-day b{font-size:16px;padding:5px 0 3px;white-space:nowrap}
+.roc-day span{font-size:9px}
+.roc-k{margin:0;font-size:13px;line-height:1.35;color:var(--ink-2)}
+.roc-k b{color:var(--ink);font-weight:700}
+.rg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rgc{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:10px 10px 11px;display:grid;gap:8px;align-content:start;min-width:0}
+.rgc.hi{border:2px solid var(--accent);padding:9px 9px 10px}
+.rgc.mine{box-shadow:0 0 0 2px var(--ink)}
+.rgc-h{display:grid;gap:2px;padding-bottom:8px;border-bottom:1px solid var(--line);min-width:0}
+.rgc-h .k{font-family:var(--cond);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rgc-h .n{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(21px,6vw,30px);line-height:1;color:var(--accent-ink);white-space:nowrap}
+.rgc-h .n small{font-family:var(--cond);font-stretch:100%;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--ink-2);margin-left:3px}
+.rgc-h .s{font-size:12px;line-height:1.25;color:var(--ink-2)}
+.rgc-h .q{justify-self:start;font-family:var(--cond);font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:1px 7px;margin-top:2px}
+.rgc ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rgc li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:center;font-size:13px;font-weight:600;line-height:1.15}
+.rgc li i{font-style:normal;min-width:27px;height:24px;padding:0 4px;display:grid;place-items:center;border-radius:5px;background:var(--accent);color:var(--on-accent);font-family:var(--cond);font-weight:700;font-size:15px;line-height:1}
+.rgc li span{min-width:0;overflow-wrap:normal}
+.rgc li.last span{color:var(--accent-ink);font-weight:700}
+.rgc li.got i{background:var(--good);color:var(--bg)}
+.rgc li.got span::after{content:" ✓";color:var(--good)}
+@media (max-width:420px){.roc{padding:12px}.rg3{gap:6px}.rgc,.rgc.hi{padding:8px 7px 9px}.rgc li{font-size:12px;gap:5px}.rgc li i{min-width:23px;height:21px;font-size:13.5px}.rgc-h .s{font-size:11.5px}}
+.roc-me{background:var(--accent-soft);border-radius:9px;padding:9px 12px;display:grid;gap:5px;font-size:13.5px;line-height:1.3}
+.roc-me .bar{margin-top:0;height:6px}
+.roc-more{margin:0;font-size:13px;color:var(--ink-2)}
+.roc-more b{color:var(--ink)}
+.roc details{border-top:1px solid var(--line);padding-top:8px}
+.roc details+details{border-top:0;padding-top:0}
+.roc summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);padding:4px 0}
+.roc summary::-webkit-details-marker{display:none}
+.roc summary::after{content:"+";font:700 17px var(--sans);color:var(--accent-ink);line-height:1}
+.roc details[open] summary::after{content:"−"}
+.roc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.roc-in{display:grid;gap:8px;padding:6px 0 4px}
+.roc-in h4{margin:6px 0 0;font:700 12.5px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
+.roc-in p{margin:0;font-size:13px;color:var(--ink-2)}
+.roc-in p b{color:var(--ink)}
+.roc-in .chips{gap:5px}
+.roc-in .chip{font-size:13px;padding:3px 9px}
+.roc-in ol{margin:0;padding-left:18px;font-size:13px;display:grid;gap:4px;color:var(--ink-2)}
+.roc-in ol b{color:var(--ink)}
+.roc-in a{color:var(--accent-ink)}
+.roc-rates{display:flex;flex-wrap:wrap;gap:6px}
+.roc-rates span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--surface-2)}
+.roc-rates b{font-family:var(--cond);font-size:15px;color:var(--accent-ink)}
 .perl{background:rgba(0,0,0,.18);border-radius:8px;padding:12px 14px;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(20px,5.6vw,28px);line-height:1.05;text-transform:uppercase;text-wrap:balance}
 </style>
 
@@ -353,45 +353,6 @@ details.older[open] summary{margin-bottom:4px}
   </header>
   <div class="upd"><span id="upd">Updated Wed 30 Dec, 9:13am (Melbourne time)</span><span id="wkline">This week: Mon 28 Dec – Mon 4 Jan, 12pm to 12pm</span></div>
 
-  <section class="panel roc" id="roc" aria-labelledby="roc-h">
-    <div class="roc-top"><div><span class="label">Rest of campaign incentives · Melbourne</span><h2 class="roc-t" id="roc-h">Your targets for the rest of the campaign</h2></div>
-      <div class="plate roc-day" aria-label="Show day Sat 23 Jan"><b>23 JAN</b><span>SHOW DAY</span></div></div>
-    <p class="roc-i">Not on 5 sales yet? You can still earn a free ticket. Already on 5+? You've got new targets too.</p>
-    <p class="roc-k"><b>Your level = your sales up to Sun 20 Dec</b> · every sale from Tue 22 Dec counts, right up to show day (Sat 23 Jan)</p>
-    
-    <div class="rg  ">
-      <div class="rg-main">
-        <div class="rg-l"><span class="label">If you're on</span><div class="rg-n">0–3 sales</div><span class="rg-s">You can still get in free</span></div>
-        <ol class="rg-steps" aria-label="0–3 sales: sales from Tue 22 Dec"><li class=" "><div class="iplate" aria-hidden="true"><b>2</b><span>SALES</span></div><span class="rr">Free ticket</span></li><li class=" "><div class="iplate" aria-hidden="true"><b>3</b><span>SALES</span></div><span class="rr">VIP upgrade</span></li><li class="last "><div class="iplate" aria-hidden="true"><b>4+</b><span>SALES</span></div><span class="rr">Afterparty ticket</span></li></ol>
-      </div>
-      <p class="rg-note">Your first 2 sales get you in free.</p>
-      <div class="rg-q"><p>Free ticket (8)</p><div class="chips"><span class="chip win ">AALIYAHDG <small>2</small></span><span class="chip win ">ELLARDG <small>2</small></span><span class="chip win ">EMILYHDG <small>2</small></span><span class="chip win ">GOSHADG <small>2</small></span><span class="chip win ">LEIGHDG <small>2</small></span><span class="chip win ">PARKERDG <small>2</small></span><span class="chip win ">ZACR5 <small>2</small></span><span class="chip win ">ZOES5 <small>2</small></span></div><p>On the way (4)</p><div class="chips"><span class="chip  ">DIPTI10DG <small>1 · 1 to go</small></span><span class="chip  ">FULKRUMDG <small>1 · 1 to go</small></span><span class="chip  ">OSCAR5 <small>1 · 1 to go</small></span><span class="chip  ">ZAZADG <small>1 · 1 to go</small></span></div></div>
-    </div><div class="rg  ">
-      <div class="rg-main">
-        <div class="rg-l"><span class="label">If you're on</span><div class="rg-n">4 sales</div><span class="rg-s">You're one sale away</span></div>
-        <ol class="rg-steps" aria-label="4 sales: sales from Tue 22 Dec"><li class=" "><div class="iplate" aria-hidden="true"><b>1</b><span>SALE</span></div><span class="rr">Free ticket</span></li><li class=" "><div class="iplate" aria-hidden="true"><b>2</b><span>SALES</span></div><span class="rr">VIP upgrade</span></li><li class="last "><div class="iplate" aria-hidden="true"><b>3+</b><span>SALES</span></div><span class="rr">Afterparty ticket</span></li></ol>
-      </div>
-      <p class="rg-note">One more sale gets you in free.</p>
-      <div class="rg-q"><p>VIP upgrade (1)</p><div class="chips"><span class="chip win ">STEFY23DG <small>2</small></span></div></div>
-    </div><div class="rg hi ">
-      <div class="rg-main">
-        <div class="rg-l"><span class="label">If you're on</span><div class="rg-n">5+ sales</div><span class="rg-b">Qualified</span><span class="rg-s">Now go for the $100</span></div>
-        <ol class="rg-steps" aria-label="5+ sales: sales from Tue 22 Dec"><li class=" "><div class="iplate" aria-hidden="true"><b>1</b><span>SALE</span></div><span class="rr">VIP upgrade</span></li><li class=" "><div class="iplate" aria-hidden="true"><b>2</b><span>SALES</span></div><span class="rr">Double VIP upgrade</span></li><li class=" "><div class="iplate" aria-hidden="true"><b>3</b><span>SALES</span></div><span class="rr">Afterparty ticket</span></li><li class=" "><div class="iplate" aria-hidden="true"><b>4</b><span>SALES</span></div><span class="rr">$30 off merch</span></li><li class="last "><div class="iplate" aria-hidden="true"><b>5+</b><span>SALES</span></div><span class="rr">$100 bonus</span></li></ol>
-      </div>
-      
-      <div class="rg-q"><p>$100 bonus (13)</p><div class="chips"><span class="chip win ">FELIXXDG <small>55</small></span><span class="chip win ">PARTYDG <small>17</small></span><span class="chip win ">BEKKDG <small>14</small></span><span class="chip win ">STEPHCM5 <small>12</small></span><span class="chip win ">LUCYDG <small>11</small></span><span class="chip win ">MASTERDG <small>9</small></span><span class="chip win ">AVA10DG <small>8</small></span><span class="chip win ">ANDREWDG <small>7</small></span><span class="chip win ">DANIELR5 <small>7</small></span><span class="chip win ">INDIDG <small>6</small></span><span class="chip win ">BENNYDJ <small>5</small></span><span class="chip win ">SIDNEYDG <small>5</small></span><span class="chip win ">TOMH06PR <small>5</small></span></div><p>Afterparty ticket (2)</p><div class="chips"><span class="chip win ">DANIIDG <small>3</small></span><span class="chip win ">RAVE5 <small>3</small></span></div><p>Double VIP upgrade (3)</p><div class="chips"><span class="chip win ">KATHERINEW5 <small>2</small></span><span class="chip win ">SIANDG <small>2</small></span><span class="chip win ">TTGDJ <small>2</small></span></div><p>VIP upgrade (6)</p><div class="chips"><span class="chip win ">BRIDGETSTIX5 <small>1</small></span><span class="chip win ">KEYSHAWNDG <small>1</small></span><span class="chip win ">LANADG <small>1</small></span><span class="chip win ">TAYDG <small>1</small></span><span class="chip win ">TLWDG <small>1</small></span><span class="chip win ">WINGSDG <small>1</small></span></div></div>
-    </div>
-    <div class="roc-more"><b>More incentives are on the way.</b> We'll be launching other incentives over the rest of the campaign, so keep an eye on the chats to see what's up for grabs.</div>
-    <div class="roc-pay"><h3>Receiving your tickets, incentives &amp; commission</h3>
-      <div class="roc-steps">
-        <div><span class="label">1 · Week of the event · Mon 18 Jan</span><b>Tickets &amp; incentive info sent out</b><span>Holy Priest tickets: Fri 22 Jan</span></div>
-        <div><span class="label">2 · Week after the event</span><b>Final sales update</b><span>Sent with your invoice instructions</span></div>
-        <div><span class="label">3 · Then</span><b>Invoice &amp; get paid</b><span>Submit your invoice to get paid</span></div>
-      </div>
-      <div class="roc-payout"><p>You need at least 5 sales to qualify for payout.</p><div class="roc-rates"><div><b>$5</b><span>per sale · 5–19 sales</span></div><div><b>$7.50</b><span>per sale · 20+ sales</span></div></div></div>
-      <p class="roc-qr"><b>Turn your link into a QR code:</b> go to <a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener">qrcode-monkey.com</a>, paste your link and create your code. Save it to your phone and show it at events so people can buy on the spot.</p>
-    </div></section><!-- Lauren 30/12: rest of campaign incentives at the top -->
-
   <section class="hline" id="hline" hidden="" aria-label="This week"></section>
 
   <section class="panel winc" id="winc" aria-labelledby="winc-h"><span class="label" id="winc-h">This week's incentive · Melbourne</span><div><div class="rw"><div class="iplate" aria-hidden="true"><b>5+</b><span>SALES</span></div><div class="rw-b"><div class="rw-n">Backstage pass</div><div class="rw-w">Mon 28 Dec – Sun 3 Jan</div><ul class="tl"><li><span>5+ sales this week</span><b>Into the draw</b></li></ul><p class="rw-r">Anyone who makes 5+ sales this week goes into a draw for a backstage pass. One winner per state.</p><div class="rw-q"><p>In the draw so far (5)</p><div class="chips"><span class="chip ok ">FELIXXDG <small>32 sales ✓</small></span><span class="chip ok ">PARTYDG <small>10 sales ✓</small></span><span class="chip ok ">ANDREWDG <small>5 sales ✓</small></span><span class="chip ok ">DANIELR5 <small>5 sales ✓</small></span><span class="chip ok ">LUCYDG <small>5 sales ✓</small></span></div>
@@ -401,11 +362,26 @@ details.older[open] summary{margin-bottom:4px}
   <section class="panel cash" id="cash" hidden="" aria-labelledby="cash-h"></section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"><!--LAUREN-0911 tabs (set up in another chat 09/11); middle tab = Campaign at a glance (Lauren 09/11 11:38am)-->
-    <button type="button" role="tab" id="t-week" data-tab="week" aria-controls="tp-week" aria-selected="true" tabindex="0">Last week in <span class="tcity">Melbourne</span></button>
+    <button type="button" role="tab" id="t-targets" data-tab="targets" aria-controls="tp-targets" aria-selected="true" tabindex="0">Revised campaign targets</button>
+    <button type="button" role="tab" id="t-week" data-tab="week" aria-controls="tp-week" aria-selected="false" tabindex="-1">Last week in <span class="tcity">Melbourne</span></button>
     <button type="button" role="tab" id="t-team" data-tab="team" aria-controls="tp-team" aria-selected="false" tabindex="-1">Campaign at a glance</button>
     <button type="button" role="tab" id="t-won" data-tab="won" aria-controls="tp-won" aria-selected="false" tabindex="-1">Incentives won</button>
   </nav>
 
+  <div class="tabp" id="tp-targets" role="tabpanel" aria-labelledby="t-targets">
+    <section class="panel roc" id="roc" aria-labelledby="roc-h">
+    <div class="roc-top"><div><span class="label">Rest of campaign incentives · Melbourne</span><h2 class="roc-t" id="roc-h">Your targets for the rest of the campaign</h2></div>
+      <div class="plate roc-day" aria-label="Show day Sat 23 Jan"><b>23 JAN</b><span>SHOW DAY</span></div></div>
+    <p class="roc-k"><b>Find your column</b> by your sales up to Sun 20 Dec. <b>The numbers</b> are your sales from Tue 22 Dec, right up to show day.</p>
+    
+    <div class="rg3"><div class="rgc  "><div class="rgc-h"><span class="k">If you're on</span><span class="n">0–3<small>SALES</small></span><span class="s">You can still get in free</span></div><ol aria-label="0–3 sales: sales from Tue 22 Dec and what you get"><li class=" "><i>2</i><span>Free ticket</span></li><li class=" "><i>3</i><span>VIP upgrade</span></li><li class="last "><i>4+</i><span>Afterparty ticket</span></li></ol></div><div class="rgc  "><div class="rgc-h"><span class="k">If you're on</span><span class="n">4<small>SALES</small></span><span class="s">You're one sale away</span></div><ol aria-label="4 sales: sales from Tue 22 Dec and what you get"><li class=" "><i>1</i><span>Free ticket</span></li><li class=" "><i>2</i><span>VIP upgrade</span></li><li class="last "><i>3+</i><span>Afterparty ticket</span></li></ol></div><div class="rgc hi "><div class="rgc-h"><span class="k">If you're on</span><span class="n">5+<small>SALES</small></span><span class="q">Qualified</span><span class="s">Now go for the $100</span></div><ol aria-label="5+ sales: sales from Tue 22 Dec and what you get"><li class=" "><i>1</i><span>VIP upgrade</span></li><li class=" "><i>2</i><span>Double VIP upgrade</span></li><li class=" "><i>3</i><span>Afterparty ticket</span></li><li class=" "><i>4</i><span>$30 off merch</span></li><li class="last "><i>5+</i><span>$100 bonus</span></li></ol></div></div>
+    <p class="roc-more"><b>More incentives are on the way.</b> Keep an eye on the chats.</p>
+    <details><summary>Who's earned what so far (33)</summary><div class="roc-in"><h4>0–3 sales</h4><p><b>Free ticket</b> (8)</p><div class="chips"><span class="chip win ">AALIYAHDG <small>2</small></span><span class="chip win ">ELLARDG <small>2</small></span><span class="chip win ">EMILYHDG <small>2</small></span><span class="chip win ">GOSHADG <small>2</small></span><span class="chip win ">LEIGHDG <small>2</small></span><span class="chip win ">PARKERDG <small>2</small></span><span class="chip win ">ZACR5 <small>2</small></span><span class="chip win ">ZOES5 <small>2</small></span></div><p><b>On the way</b> (4)</p><div class="chips"><span class="chip  ">DIPTI10DG <small>1 · 1 to go</small></span><span class="chip  ">FULKRUMDG <small>1 · 1 to go</small></span><span class="chip  ">OSCAR5 <small>1 · 1 to go</small></span><span class="chip  ">ZAZADG <small>1 · 1 to go</small></span></div><h4>4 sales</h4><p><b>VIP upgrade</b> (1)</p><div class="chips"><span class="chip win ">STEFY23DG <small>2</small></span></div><h4>5+ sales</h4><p><b>$100 bonus</b> (13)</p><div class="chips"><span class="chip win ">FELIXXDG <small>55</small></span><span class="chip win ">PARTYDG <small>17</small></span><span class="chip win ">BEKKDG <small>14</small></span><span class="chip win ">STEPHCM5 <small>12</small></span><span class="chip win ">LUCYDG <small>11</small></span><span class="chip win ">MASTERDG <small>9</small></span><span class="chip win ">AVA10DG <small>8</small></span><span class="chip win ">ANDREWDG <small>7</small></span><span class="chip win ">DANIELR5 <small>7</small></span><span class="chip win ">INDIDG <small>6</small></span><span class="chip win ">BENNYDJ <small>5</small></span><span class="chip win ">SIDNEYDG <small>5</small></span><span class="chip win ">TOMH06PR <small>5</small></span></div><p><b>Afterparty ticket</b> (2)</p><div class="chips"><span class="chip win ">DANIIDG <small>3</small></span><span class="chip win ">RAVE5 <small>3</small></span></div><p><b>Double VIP upgrade</b> (3)</p><div class="chips"><span class="chip win ">KATHERINEW5 <small>2</small></span><span class="chip win ">SIANDG <small>2</small></span><span class="chip win ">TTGDJ <small>2</small></span></div><p><b>VIP upgrade</b> (6)</p><div class="chips"><span class="chip win ">BRIDGETSTIX5 <small>1</small></span><span class="chip win ">KEYSHAWNDG <small>1</small></span><span class="chip win ">LANADG <small>1</small></span><span class="chip win ">TAYDG <small>1</small></span><span class="chip win ">TLWDG <small>1</small></span><span class="chip win ">WINGSDG <small>1</small></span></div></div></details>
+    <details><summary>Getting paid &amp; your tickets</summary><div class="roc-in">
+      <p><b>You need at least 5 sales to qualify for payout.</b></p><div class="roc-rates"><span><b>$5</b> per sale · 5–19 sales</span><span><b>$7.50</b> per sale · 20+ sales</span></div>
+      <ol><li><b>Week of the event (Mon 18 Jan):</b> tickets &amp; incentive info sent out · Holy Priest tickets: Fri 22 Jan</li><li><b>Week after the event:</b> final sales update, with your invoice instructions</li><li><b>Then:</b> submit your invoice to get paid</li></ol>
+      <p><b>Turn your link into a QR code:</b> go to <a href="https://www.qrcode-monkey.com/" target="_blank" rel="noopener">qrcode-monkey.com</a>, paste your link and create your code. Save it to your phone and show it at events so people can buy on the spot.</p></div></details></section><!-- Lauren 30/12 10:25am: own tab, Revised campaign targets -->
+  </div>
   <div class="tabp" id="tp-week" role="tabpanel" aria-labelledby="t-week">
   <section class="panel review" id="review" aria-labelledby="rv-h">
     <div class="sec-h"><h2 id="rv-h">Last week in Melbourne</h2><select id="rv-wk" aria-label="Choose the week" style="font:500 13px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%"><option value="26" selected="">Last week · Mon 21 – Mon 28 Dec</option><option value="25">Mon 14 – Mon 21 Dec</option><option value="24">Mon 7 – Mon 14 Dec</option><option value="23">Mon 30 Nov – Mon 7 Dec</option><option value="22">Mon 23 – Mon 30 Nov</option><option value="21">Mon 16 – Mon 23 Nov</option><option value="20">Mon 9 – Mon 16 Nov</option><option value="19">Mon 2 – Mon 9 Nov</option><option value="18">Mon 26 Oct – Mon 2 Nov</option><option value="17">Mon 19 – Mon 26 Oct</option><option value="16">Mon 12 – Mon 19 Oct</option><option value="15">Mon 5 – Mon 12 Oct</option><option value="14">Mon 28 Sep – Mon 5 Oct</option><option value="13">Mon 21 – Mon 28 Sep</option><option value="12">Mon 14 – Mon 21 Sep</option><option value="11">Mon 7 – Mon 14 Sep</option><option value="10">Mon 31 Aug – Mon 7 Sep</option><option value="9">Mon 24 – Mon 31 Aug</option><option value="8">Mon 17 – Mon 24 Aug</option><option value="7">Mon 10 – Mon 17 Aug</option><option value="6">Mon 3 – Mon 10 Aug</option><option value="5">Mon 27 Jul – Mon 3 Aug</option><option value="4">Mon 20 – Mon 27 Jul</option><option value="3">Mon 13 – Mon 20 Jul</option><option value="2">Mon 6 – Mon 13 Jul</option><option value="1">Mon 29 Jun – Mon 6 Jul</option><option value="0">Mon 22 – Mon 29 Jun</option></select></div><p class="muted" style="margin:-6px 0 12px;font-size:13px">Mon 21 – Mon 28 Dec, 12pm to 12pm</p>
@@ -1960,66 +1936,58 @@ function progressHtml(inc, onAccent){
     ${close.length ? `<p>${top ? 'Leading, needs ' + mn + '+ to win' : 'On the way'}</p><div class="chips">${close.map(x => chip(x, false)).join('')}</div>` : ''}</div>`;
 }
 
-// ---- rest of campaign incentives (Lauren 30/12: her promoter game plan, at the top of the page)
-// level = sales up to Sun 20 Dec (sets the group), then every sale from Tue 22 Dec counts towards that group's steps, up to show day
+// ---- rest of campaign incentives (Lauren 30/12: her promoter game plan, at the top of the page; 10:24am: compact, easy to read at a glance)
+// level = sales up to Sun 20 Dec picks the column; the numbers = sales from Tue 22 Dec, up to show day
 const RC = D.campaign || null;
 const rcRows = RC ? Object.fromEntries(RC.rows.map(([c, l, n]) => [c, {level: l, since: n}])) : {};
 const rcGroup = l => RC.groups.find(g => l >= g.min && (g.max == null || l <= g.max)) || RC.groups[0];
-const rcStepLab = st => st.sales + (st.plus ? '+' : '');
 const rcSales = n => n + ' sale' + (n === 1 ? '' : 's');
 const rcDay = d => { const x = new Date(d + 'T12:00:00Z'); return x.getUTCDate() + ' ' + MON[x.getUTCMonth()].toUpperCase(); };
 function rcBefore(ts){ const d = new Date(ts.slice(0, 10) + 'T12:00:00Z'); if (ts.slice(11, 16) === '00:00') d.setUTCDate(d.getUTCDate() - 1); return dayLab(d.toISOString().slice(0, 10)); }
 function renderRoc(){
   const el = $('#roc'); if (!el) return;
   if (!RC){ el.hidden = true; el.innerHTML = ''; return; }
+  const openNow = [...el.querySelectorAll('details')].map(d => d.open);   // keep a list open when the page re-draws (e.g. a code is picked)
   const upTo = rcBefore(RC.level_until), from = dayLab(RC.counts_from.slice(0, 10));
   const mine = S.me ? (rcRows[S.me] || {level: 0, since: 0}) : null, myG = mine ? rcGroup(mine.level) : null;
+  const short = g => g.label.replace(/\s*sales?$/i, '');
   let me = '';
   if (mine){
-    const st = myG.steps, got = st.filter(x => mine.since >= x.sales), next = st.find(x => mine.since < x.sales), goal = st[st.length - 1].sales;
-    me = `<div class="roc-me"><b>${esc(S.me)}: ${next ? (next.sales - mine.since) + ' more sale' + (next.sales - mine.since === 1 ? '' : 's') + ' for ' + esc(next.reward.toLowerCase()) : 'every target hit ✓'}</b>
-      <span>Your level: ${rcSales(mine.level)} up to ${esc(upTo)}, so you're on the ${esc(myG.label)} targets · ${rcSales(mine.since)} since ${esc(from)}${got.length ? ' · earned so far: ' + got.map(x => esc(x.reward)).join(', ') : ''}</span>
-      <div class="bar"><i style="width:${Math.min(100, Math.round(100 * mine.since / goal))}%"></i></div></div>`;
+    const st = myG.steps, next = st.find(x => mine.since < x.sales), goal = st[st.length - 1].sales;
+    me = `<div class="roc-me"><span><b>${esc(S.me)}</b> · ${esc(short(myG))} column · ${rcSales(mine.since)} since ${esc(from)} · <b>${next ? (next.sales - mine.since) + ' more for ' + esc(next.reward.toLowerCase()) : 'every target hit ✓'}</b></span><div class="bar"><i style="width:${Math.min(100, Math.round(100 * mine.since / goal))}%"></i></div></div>`;
   }
-  const groups = RC.groups.map((g, gi) => {
-    const isMine = myG === g, hi = g.min >= 5;
-    const people = RC.rows.filter(([c, l, n]) => rcGroup(l) === g && n > 0).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
-    const first = g.steps[0].sales;
-    const earned = people.filter(r => r[2] >= first), close = people.filter(r => r[2] < first);
-    const top = n => g.steps.filter(x => n >= x.sales).pop();
-    const chip = ([c, l, n], ok) => `<span class="chip ${ok ? 'win' : ''} ${c === S.me ? 'me' : ''}">${esc(c)} <small>${ok ? n : n + ' · ' + (first - n) + ' to go'}</small></span>`;
-    // earned so far, grouped by the best step reached (best first), so each line is short: "$100 bonus (13): FELIXXDG 55, PARTYDG 17 ..."
-    const byStep = g.steps.slice().reverse().map(x => [x, earned.filter(r => top(r[2]) === x)]).filter(([x, rs]) => rs.length);
-    const steps = g.steps.map((x, i) => `<li class="${i === g.steps.length - 1 ? 'last' : ''} ${isMine && mine.since >= x.sales ? 'got' : ''}"><div class="iplate" aria-hidden="true"><b>${esc(rcStepLab(x))}</b><span>SALE${x.sales === 1 && !x.plus ? '' : 'S'}</span></div><span class="rr">${esc(x.reward)}</span></li>`).join('');
-    return `<div class="rg ${hi ? 'hi' : ''} ${isMine ? 'mine' : ''}">
-      <div class="rg-main">
-        <div class="rg-l"><span class="label">If you're on${isMine ? ' · you' : ''}</span><div class="rg-n">${esc(g.label)}</div>${g.badge ? `<span class="rg-b">${esc(g.badge)}</span>` : ''}<span class="rg-s">${esc(g.sub || '')}</span></div>
-        <ol class="rg-steps" aria-label="${esc(g.label)}: sales from ${esc(from)}">${steps}</ol>
-      </div>
-      ${g.note ? `<p class="rg-note">${esc(g.note)}</p>` : ''}
-      ${people.length ? `<div class="rg-q">${byStep.map(([x, rs]) => `<p>${esc(x.reward)} (${rs.length})</p><div class="chips">${rs.map(r => chip(r, true)).join('')}</div>`).join('')}${close.length ? `<p>On the way (${close.length})</p><div class="chips">${close.map(r => chip(r, false)).join('')}</div>` : ''}</div>` : ''}
-    </div>`;
+  const cols = RC.groups.map(g => {
+    const isMine = myG === g;
+    const steps = g.steps.map((x, i) => `<li class="${i === g.steps.length - 1 ? 'last' : ''} ${isMine && mine.since >= x.sales ? 'got' : ''}"><i>${x.sales}${x.plus ? '+' : ''}</i><span>${esc(x.reward)}</span></li>`).join('');
+    return `<div class="rgc ${g.min >= 5 ? 'hi' : ''} ${isMine ? 'mine' : ''}"><div class="rgc-h"><span class="k">${isMine ? 'You\'re on' : 'If you\'re on'}</span><span class="n">${esc(short(g))}<small>SALES</small></span>${g.badge ? `<span class="q">${esc(g.badge)}</span>` : ''}<span class="s">${esc(g.sub || '')}</span></div><ol aria-label="${esc(g.label)}: sales from ${esc(from)} and what you get">${steps}</ol></div>`;
   }).join('');
+  // who's earned what, by level then best step reached
+  const earnedBlocks = RC.groups.map(g => {
+    const top = n => g.steps.filter(x => n >= x.sales).pop(), first = g.steps[0].sales;
+    const ppl = RC.rows.filter(([c, l, n]) => rcGroup(l) === g && n > 0).sort((a, b) => b[2] - a[2] || a[0].localeCompare(b[0]));
+    if (!ppl.length) return '';
+    const chip = ([c, l, n], extra) => `<span class="chip ${extra ? '' : 'win'} ${c === S.me ? 'me' : ''}">${esc(c)} <small>${n}${extra || ''}</small></span>`;
+    const by = g.steps.slice().reverse().map(x => [x, ppl.filter(r => r[2] >= first && top(r[2]) === x)]).filter(([x, rs]) => rs.length);
+    const close = ppl.filter(r => r[2] < first);
+    return `<h4>${esc(g.label)}</h4>${by.map(([x, rs]) => `<p><b>${esc(x.reward)}</b> (${rs.length})</p><div class="chips">${rs.map(r => chip(r)).join('')}</div>`).join('')}${close.length ? `<p><b>On the way</b> (${close.length})</p><div class="chips">${close.map(r => chip(r, ' · ' + (first - r[2]) + ' to go')).join('')}</div>` : ''}`;
+  }).join('');
+  const nEarned = RC.rows.filter(([c, l, n]) => n >= rcGroup(l).steps[0].sales).length;
   const showDay = RC.show_day ? dayLab(RC.show_day) : '';
-  const pay = RC.payout ? `<div class="roc-payout"><p>${esc(RC.payout.text)}</p><div class="roc-rates">${(RC.payout.rates || []).map(r => `<div><b>${esc(r.rate)}</b><span>${esc(r.label)}</span></div>`).join('')}</div></div>` : '';
-  const qr = RC.qr_tip ? `<p class="roc-qr"><b>${esc(RC.qr_tip.lead)}</b> ${esc(RC.qr_tip.text).replace('qrcode-monkey.com', `<a href="${esc(RC.qr_tip.url)}" target="_blank" rel="noopener">qrcode-monkey.com</a>`)}</p>` : '';
+  const pay = RC.payout ? `<p><b>${esc(RC.payout.text)}</b></p><div class="roc-rates">${(RC.payout.rates || []).map(r => `<span><b>${esc(r.rate)}</b> ${esc(r.label)}</span>`).join('')}</div>` : '';
+  const qr = RC.qr_tip ? `<p><b>${esc(RC.qr_tip.lead)}</b> ${esc(RC.qr_tip.text).replace('qrcode-monkey.com', `<a href="${esc(RC.qr_tip.url)}" target="_blank" rel="noopener">qrcode-monkey.com</a>`)}</p>` : '';
   el.innerHTML = `
     <div class="roc-top"><div><span class="label">${esc(RC.name)} · ${esc(D.name)}</span><h2 class="roc-t" id="roc-h">${esc(RC.title)}</h2></div>
       ${RC.show_day ? `<div class="plate roc-day" aria-label="Show day ${esc(showDay)}"><b>${esc(rcDay(RC.show_day))}</b><span>SHOW DAY</span></div>` : ''}</div>
-    <p class="roc-i">${esc(RC.intro)}</p>
-    <p class="roc-k"><b>Your level = your sales up to ${esc(upTo)}</b> · every sale from ${esc(from)} counts, right up to show day${showDay ? ' (' + esc(showDay) + ')' : ''}</p>
+    <p class="roc-k"><b>Find your column</b> by your sales up to ${esc(upTo)}. <b>The numbers</b> are your sales from ${esc(from)}, right up to show day.</p>
     ${me}
-    ${groups}
-    ${RC.more ? `<div class="roc-more"><b>More incentives are on the way.</b> ${esc(RC.more)}</div>` : ''}
-    <div class="roc-pay"><h3>Receiving your tickets, incentives &amp; commission</h3>
-      <div class="roc-steps">
-        <div><span class="label">1 · Week of the event${RC.week_of ? ' · ' + esc(dayLab(RC.week_of)) : ''}</span><b>Tickets &amp; incentive info sent out</b>${RC.extra ? `<span>${esc(RC.extra)}</span>` : ''}</div>
-        <div><span class="label">2 · Week after the event</span><b>Final sales update</b><span>Sent with your invoice instructions</span></div>
-        <div><span class="label">3 · Then</span><b>Invoice &amp; get paid</b><span>Submit your invoice to get paid</span></div>
-      </div>
+    <div class="rg3">${cols}</div>
+    ${RC.more ? `<p class="roc-more"><b>More incentives are on the way.</b> Keep an eye on the chats.</p>` : ''}
+    <details><summary>Who's earned what so far (${nEarned})</summary><div class="roc-in">${earnedBlocks || '<p>No sales since ' + esc(from) + ' yet.</p>'}</div></details>
+    <details><summary>Getting paid &amp; your tickets</summary><div class="roc-in">
       ${pay}
-      ${qr}
-    </div>`;
+      <ol><li><b>Week of the event${RC.week_of ? ' (' + esc(dayLab(RC.week_of)) + ')' : ''}:</b> tickets &amp; incentive info sent out${RC.extra ? ' · ' + esc(RC.extra) : ''}</li><li><b>Week after the event:</b> final sales update, with your invoice instructions</li><li><b>Then:</b> submit your invoice to get paid</li></ol>
+      ${qr}</div></details>`;
+  [...el.querySelectorAll('details')].forEach((d, i) => { if (openNow[i]) d.open = true; });
   el.hidden = false;
 }
 
@@ -2255,10 +2223,10 @@ function renderInc(){
 }
 
 // ---- tabs (Lauren 09/11: Last week in / Campaign at a glance / Incentives won)  /*LAUREN-0911*/
-const TABS = ['week', 'team', 'won'], TKEY = 'dg-promoter-tab-' + D.city;
+const TABS = ['targets', 'week', 'team', 'won'], TKEY = 'dg-promoter-tab-' + D.city;
 const ALLTABS = (() => { try { return navigator.webdriver === true; } catch(_) { return false; } })();   // snapshots and PDFs show every tab
 function showTab(t, focus){
-  if (!TABS.includes(t)) t = 'week';
+  if (!TABS.includes(t)) t = 'targets';
   S.tab = t;
   TABS.forEach(k => { const b = $('#t-' + k), p = $('#tp-' + k); const on = k === t;
     if (b){ b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); }
@@ -2299,7 +2267,7 @@ $('#tabs').addEventListener('keydown', e => { const k = {ArrowRight: 1, ArrowLef
 renderTop(); renderRoc(); renderHeadline(); renderWeekInc(); renderCash(); renderReview(); renderLB(); renderTeam(); renderInc();
 let start = (location.hash || '').replace('#','');
 let tab0 = ''; try { tab0 = localStorage.getItem(TKEY) || ''; } catch(_){}
-showTab(start && !tab0 ? 'team' : tab0 || 'week');
+showTab(start && !tab0 ? 'team' : tab0 || 'targets');   // Lauren 30/12: Revised campaign targets is the first tab and opens for new visitors
 try { localStorage.removeItem(KEY); } catch(_){}   // Lauren 01/12: "no discount code attached when you open" - the page no longer remembers the last code (a #CODE link still opens on that code)
 if (start) setMe(start, false);
 })();
