@@ -372,6 +372,22 @@ details.older[open] summary{margin-bottom:4px}
 .ml-all summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .ml-all[open] summary{margin-bottom:6px}
 .ml-note{margin:0;font-size:13px;color:var(--muted)}
+/* ---- Check your sales, between this week's incentive and the tabs (Lauren 30/12 10:49am) ---- */
+.chk{border:2px solid var(--accent);display:grid;gap:10px}
+.chk h2{margin:0}
+.chk-card{border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:12px;display:grid;gap:10px;min-width:0}
+.chk-top{display:flex;justify-content:space-between;align-items:baseline;gap:6px 10px;flex-wrap:wrap}
+.chk-code{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(24px,7vw,32px);line-height:1;color:var(--accent-ink);overflow-wrap:anywhere;min-width:0}
+.chk-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.chk-stats>div{background:var(--surface);padding:9px 10px;display:grid;gap:1px;min-width:0}
+.chk-stats b{font-size:26px;font-weight:700;line-height:1.05}
+.chk-stats span:last-child{font-size:12px;color:var(--ink-2)}
+.chk .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chk .mlb{padding:9px 14px;border-radius:9px;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);font:700 14px var(--sans)}
+.chk .mlb.pink{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chk .mlb.ok{background:var(--good);border-color:var(--good);color:var(--bg)}
+.chk .chk-top .clear{background:none;border:0;border-radius:0;padding:4px 0;color:var(--muted);font:600 13px var(--sans);text-decoration:underline;cursor:pointer}
+.chk-url{font-size:12.5px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 .perl{background:rgba(0,0,0,.18);border-radius:8px;padding:12px 14px;font-family:var(--display);font-stretch:112%;font-weight:900;font-size:clamp(20px,5.6vw,28px);line-height:1.05;text-transform:uppercase;text-wrap:balance}
 </style>
 
@@ -393,6 +409,18 @@ details.older[open] summary{margin-bottom:4px}
   <div class="wclear" id="winc-clear" hidden=""><button type="button" data-clear="">Not your code? Click here to clear</button></div>
 
   <section class="panel cash" id="cash" hidden="" aria-labelledby="cash-h"></section>
+
+  <section class="panel find chk" id="chk" aria-labelledby="chk-h"><!-- Lauren 30/12 10:49am: Check your sales + Copy your link, above the tabs (was Find your code in Campaign at a glance) -->
+    <h2 id="chk-h">Check your sales</h2>
+    <form class="row" id="find-form" autocomplete="off">
+      <label class="sr" for="code-in">Your promo code</label>
+      <input id="code-in" list="codes" placeholder="e.g. YOURNAMEDG" aria-describedby="find-msg" spellcheck="false" autocapitalize="characters">
+      <datalist id="codes"><option value="BEKKDG"></option><option value="STEPHCM5"></option><option value="STARRETVDG"></option><option value="ONTHEDECSDJ"></option><option value="BENNYDG"></option><option value="BENNYDJ"></option><option value="TOBYDJ"></option><option value="LUCYDG"></option><option value="INDIDG"></option><option value="DESILVADG"></option><option value="DOMINICPR"></option><option value="SHARNAHJAYYDG"></option><option value="SIDNEYDG"></option><option value="KENDG"></option><option value="SHANAEDG"></option><option value="CELINAPR"></option><option value="ANDREWDG"></option><option value="FLIPPIXIEDG"></option><option value="WILLPOWERDJ"></option><option value="DGXXXLSDG"></option><option value="NATALIEXOXDG"></option><option value="RAVEDG"></option><option value="SGRXNDDG"></option><option value="BALTICFAITH5"></option><option value="BLANGADG"></option><option value="BLAXDJ"></option><option value="DENNISEDG"></option><option value="HALEYDG"></option><option value="MADDY26DG"></option><option value="ACCESS5"></option><option value="GREYWOLFDG"></option><option value="HARTTDJ"></option><option value="HAYLEYTDG"></option><option value="ISZIKATEDG"></option><option value="JAYVEEDJ"></option><option value="KEVINDG"></option><option value="KFOXXYDG"></option><option value="LAYLADG"></option><option value="MONTYDG"></option></datalist>
+      <button type="submit">Check</button>
+    </form>
+    <div class="msg" id="find-msg">Type your promo code to see your sales and copy your link.</div>
+    <div id="chk-res" aria-live="polite"></div>
+  </section>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Sections"><!--LAUREN-0911 tabs (set up in another chat 09/11); middle tab = Campaign at a glance (Lauren 09/11 11:38am)-->
     <button type="button" role="tab" id="t-targets" data-tab="targets" aria-controls="tp-targets" aria-selected="true" tabindex="0">Revised campaign targets</button>
@@ -480,16 +508,6 @@ details.older[open] summary{margin-bottom:4px}
     <div><span class="label">All time</span><span class="v num">385</span></div></div>
     <div class="chart-wrap" id="wk-wrap"><svg id="wk" role="img" aria-label="Adelaide tickets per week: 29 Jun 0, 6 Jul 0, 13 Jul 33, 20 Jul 25, 27 Jul 29, 3 Aug 12, 10 Aug 9, 17 Aug 0, 24 Aug 2, 31 Aug 7, 7 Sep 6, 14 Sep 13, 21 Sep 14, 28 Sep 15, 5 Oct 13, 12 Oct 11, 19 Oct 12, 26 Oct 7, 2 Nov 0, 9 Nov 9, 16 Nov 39, 23 Nov 22, 30 Nov 26, 7 Dec 23, 14 Dec 7, 21 Dec 3, 28 Dec 29, 4 Jan 14" viewBox="0 0 600 200"><line x1="30" x2="594" y1="176" y2="176" stroke="var(--grid)"></line><text x="25" y="180" text-anchor="end" font-size="11" fill="var(--muted)">0</text><line x1="30" x2="594" y1="134.5" y2="134.5" stroke="var(--grid)"></line><text x="25" y="138.5" text-anchor="end" font-size="11" fill="var(--muted)">10</text><line x1="30" x2="594" y1="93" y2="93" stroke="var(--grid)"></line><text x="25" y="97" text-anchor="end" font-size="11" fill="var(--muted)">20</text><line x1="30" x2="594" y1="51.5" y2="51.5" stroke="var(--grid)"></line><text x="25" y="55.5" text-anchor="end" font-size="11" fill="var(--muted)">30</text><line x1="30" x2="594" y1="10" y2="10" stroke="var(--grid)"></line><text x="25" y="14" text-anchor="end" font-size="11" fill="var(--muted)">40</text><path d="M30,176 v0 q0,0 0,0 h18.214285714285715 q0,0 0,0 v0 z" fill="var(--bar-soft)"></path><text x="39.10714285714286" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">29 Jun</text><rect class="hit" data-i="0" x="29" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M50.214285714285715,176 v0 q0,0 0,0 h18.214285714285715 q0,0 0,0 v0 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="1" x="49.214285714285715" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M70.42857142857143,176 v-132.95 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v132.95 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="2" x="69.42857142857143" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M90.64285714285714,176 v-99.75 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v99.75 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="3" x="89.64285714285714" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M110.85714285714286,176 v-116.35 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v116.35 z" fill="var(--bar-soft)"></path><text x="119.96428571428572" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">27 Jul</text><rect class="hit" data-i="4" x="109.85714285714286" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M131.07142857142858,176 v-45.8 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v45.8 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="5" x="130.07142857142858" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M151.28571428571428,176 v-33.349999999999994 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v33.349999999999994 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="6" x="150.28571428571428" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M171.5,176 v0 q0,0 0,0 h18.214285714285715 q0,0 0,0 v0 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="7" x="170.5" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M191.71428571428572,176 v-4.300000000000011 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v4.300000000000011 z" fill="var(--bar-soft)"></path><text x="200.82142857142858" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">24 Aug</text><rect class="hit" data-i="8" x="190.71428571428572" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M211.92857142857144,176 v-25.05000000000001 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v25.05000000000001 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="9" x="210.92857142857144" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M232.14285714285717,176 v-20.900000000000006 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v20.900000000000006 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="10" x="231.14285714285717" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M252.35714285714286,176 v-49.95 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v49.95 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="11" x="251.35714285714286" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M272.57142857142856,176 v-54.099999999999994 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v54.099999999999994 z" fill="var(--bar-soft)"></path><text x="281.6785714285714" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">21 Sep</text><rect class="hit" data-i="12" x="271.57142857142856" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M292.7857142857143,176 v-58.25 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v58.25 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="13" x="291.7857142857143" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M313,176 v-49.95 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v49.95 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="14" x="312" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M333.2142857142857,176 v-41.650000000000006 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v41.650000000000006 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="15" x="332.2142857142857" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M353.42857142857144,176 v-45.8 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v45.8 z" fill="var(--bar-soft)"></path><text x="362.5357142857143" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">19 Oct</text><rect class="hit" data-i="16" x="352.42857142857144" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M373.64285714285717,176 v-25.05000000000001 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v25.05000000000001 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="17" x="372.64285714285717" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M393.8571428571429,176 v0 q0,0 0,0 h18.214285714285715 q0,0 0,0 v0 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="18" x="392.8571428571429" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M414.0714285714286,176 v-33.349999999999994 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v33.349999999999994 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="19" x="413.0714285714286" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M434.28571428571433,176 v-157.85 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v157.85 z" fill="var(--bar-soft)"></path><text x="443.39285714285717" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">16 Nov</text><rect class="hit" data-i="20" x="433.28571428571433" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M454.5,176 v-87.3 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v87.3 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="21" x="453.5" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M474.7142857142857,176 v-103.9 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v103.9 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="22" x="473.7142857142857" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M494.92857142857144,176 v-91.45 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v91.45 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="23" x="493.92857142857144" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M515.1428571428571,176 v-25.05000000000001 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v25.05000000000001 z" fill="var(--bar-soft)"></path><text x="524.25" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">14 Dec</text><rect class="hit" data-i="24" x="514.1428571428571" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M535.3571428571429,176 v-8.449999999999989 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v8.449999999999989 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="25" x="534.3571428571429" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M555.5714285714286,176 v-116.35 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v116.35 z" fill="var(--bar-soft)"></path><rect class="hit" data-i="26" x="554.5714285714286" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><path d="M575.7857142857143,176 v-54.099999999999994 q0,-4 4,-4 h10.214285714285715 q4,0 4,4 v54.099999999999994 z" fill="var(--bar)"></path><text x="584.8928571428572" y="193" text-anchor="middle" font-size="11" fill="var(--muted)">4 Jan</text><rect class="hit" data-i="27" x="574.7857142857143" y="10" width="20.214285714285715" height="166" fill="transparent"></rect><line x1="30" x2="594" y1="176" y2="176" stroke="var(--line)"></line></svg><div class="tip" id="tip" hidden=""></div></div>
     <p class="muted" style="font-size:12.5px;margin:6px 0 0">Tickets per week. Each bar is labelled by the Monday its week ends.</p>
-  </section>
-
-  <section class="panel find" aria-label="Find your code">
-    <label for="code-in">Find your code</label>
-    <form class="row" id="find-form" autocomplete="off">
-      <input id="code-in" list="codes" placeholder="e.g. YOURNAMEDG" aria-describedby="find-msg" spellcheck="false" autocapitalize="characters">
-      <datalist id="codes"><option value="BEKKDG"></option><option value="STEPHCM5"></option><option value="STARRETVDG"></option><option value="ONTHEDECSDJ"></option><option value="BENNYDG"></option><option value="BENNYDJ"></option><option value="TOBYDJ"></option><option value="LUCYDG"></option><option value="INDIDG"></option><option value="DESILVADG"></option><option value="DOMINICPR"></option><option value="SHARNAHJAYYDG"></option><option value="SIDNEYDG"></option><option value="KENDG"></option><option value="SHANAEDG"></option><option value="CELINAPR"></option><option value="ANDREWDG"></option><option value="FLIPPIXIEDG"></option><option value="WILLPOWERDJ"></option><option value="DGXXXLSDG"></option><option value="NATALIEXOXDG"></option><option value="RAVEDG"></option><option value="SGRXNDDG"></option><option value="BALTICFAITH5"></option><option value="BLANGADG"></option><option value="BLAXDJ"></option><option value="DENNISEDG"></option><option value="HALEYDG"></option><option value="MADDY26DG"></option><option value="ACCESS5"></option><option value="GREYWOLFDG"></option><option value="HARTTDJ"></option><option value="HAYLEYTDG"></option><option value="ISZIKATEDG"></option><option value="JAYVEEDJ"></option><option value="KEVINDG"></option><option value="KFOXXYDG"></option><option value="LAYLADG"></option><option value="MONTYDG"></option></datalist>
-      <button type="submit">Show me</button>
-    </form>
-    <div class="msg" id="find-msg">Type the promo code you share with your crew to see your sales, rank and incentives.</div>
   </section>
 
   <section class="panel me" id="me" hidden="" aria-live="polite"></section>
@@ -1030,6 +1048,24 @@ function renderLink(){
   lkCard(); lkResults();
 }
 
+// ---- Check your sales (Lauren 30/12 10:49am): code search above the tabs, quick sales numbers and Copy your link
+function renderChk(){
+  const box = $('#chk-res'); if (!box) return;
+  const p = S.me && byCode[S.me], c = p ? p.code : S.chkLink;
+  if (!c){ box.innerHTML = ''; return; }
+  let stats = '';
+  if (p){
+    const al = findIn(board('all', 0), p.code), wk = findIn(board('week', CUR), p.code), lw = LW >= 0 ? (p.weekly[LW] || 0) : 0;
+    stats = `<div class="chk-stats">
+      <div><span class="label">All time</span><b class="num">${fmt(p.cum[CUR])}</b><span>${al.rank ? 'Rank #' + al.rank + ' in ' + esc(D.name) : 'Not ranked yet'}</span></div>
+      <div><span class="label">This week</span><b class="num">${fmt(p.weekly[CUR])}</b><span>${wk.rank ? 'Rank #' + wk.rank + ' this week' : 'No sales yet this week'}</span></div>
+      <div><span class="label">Last week</span><b class="num">${fmt(lw)}</b><span>tickets</span></div></div>`;
+  }
+  box.innerHTML = `<div class="chk-card"><div class="chk-top"><span class="chk-code">${esc(c)}</span><button type="button" class="clear" data-clear>Not your code? Clear</button></div>${stats}
+    ${LK ? `<div class="chk-url" id="chk-url">${esc(lkUrl(c))}</div>` : ''}
+    <div class="ml-btns">${LK ? `<button type="button" class="mlb pink" data-chk="link">Copy your link</button><button type="button" class="mlb" data-chk="code">Copy code</button>` : ''}${p ? `<button type="button" class="mlb" data-chk="more">See all your numbers ↓</button>` : ''}</div></div>`;
+}
+
 // ---- headline banner for the week, no prize (Lauren 09/11: "every ticket sold this week counts!")
 function renderHeadline(){
   const el = $('#hline'); if (!el) return;
@@ -1277,22 +1313,27 @@ function showTab(t, focus){
 function setMe(code, fromUser){
   const msg = $('#find-msg');
   if (code === null){ S.me = null; try { localStorage.removeItem(KEY); } catch(_){} try { history.replaceState(null, '', location.pathname + location.search); } catch(_){}
-    msg.textContent = 'Type the promo code you share with your crew to see your sales, rank and incentives.'; $('#code-in').value = ''; renderAllMine(); return; }
+    S.chkLink = null; msg.textContent = 'Type your promo code to see your sales and copy your link.'; $('#code-in').value = ''; renderAllMine(); return; }
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!c) return;
   const hit = byCode[c] || (D.alias && byCode[D.alias[c]]);
-  if (!hit){ msg.textContent = `No ${D.name} sales on ${c} yet. Check the spelling, or it will appear here after its first sale.`; return; }
-  S.me = hit.code; msg.textContent = 'Showing your numbers. Bookmark this page to come straight back.';
+  if (!hit){ const known = LK && LK.codes.includes(c); S.chkLink = known ? c : null;
+    msg.textContent = known ? `No ${D.name} sales on ${c} yet. Here's your link to get started.` : `No ${D.name} sales on ${c} yet. Check the spelling, or it will appear here after its first sale.`; renderChk(); return; }
+  S.me = hit.code; S.chkLink = null; msg.textContent = 'Here are your sales. Bookmark this page to come straight back.';
   try { history.replaceState(null, '', '#' + hit.code); } catch(_){}
   $('#code-in').value = hit.code;
   renderAllMine();
-  if (fromUser && S.tab !== 'team') showTab('team');
-  if (fromUser) $('#me').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+  if (fromUser) $('#chk').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest'});   // Lauren 30/12: results show in Check your sales
 }
-function renderAllMine(){ renderRoc(); renderLink(); renderHeadline(); renderWeekInc(); renderMe(); renderCash(); renderReview(); renderLB(); renderInc(); }
+function renderAllMine(){ renderRoc(); renderLink(); renderChk(); renderHeadline(); renderWeekInc(); renderMe(); renderCash(); renderReview(); renderLB(); renderInc(); }
 
 document.addEventListener('click', e => { if (e.target.closest('[data-clear]')) setMe(null); });   // Lauren 01/12: Not your code? Click here to clear
 $('#find-form').addEventListener('submit', e => { e.preventDefault(); setMe($('#code-in').value, true); });
+$('#chk').addEventListener('click', e => { const t = e.target.closest('[data-chk]'); if (!t) return;   // Lauren 30/12: Copy your link
+  const c = (S.me && byCode[S.me]) ? S.me : S.chkLink; if (!c) return;
+  if (t.dataset.chk === 'link') lkCopy(lkUrl(c), t, () => lkSelect($('#chk-url')));
+  if (t.dataset.chk === 'code') lkCopy(c, t, () => lkSelect(document.querySelector('.chk-code')));
+  if (t.dataset.chk === 'more'){ showTab('team'); $('#me').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}); } });
 $('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.m = b.dataset.m; S.i = M[S.m].def; S.all = false; renderLB(); });
 $('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.i = +b.dataset.i; renderLB(); });
 $('#pick').addEventListener('change', e => { if (e.target.id === 'earlier' && e.target.value !== ''){ S.i = +e.target.value; renderLB(); } });
