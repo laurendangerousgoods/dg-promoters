@@ -66,7 +66,7 @@ h3{font-family:var(--cond);font-size:13px;text-transform:uppercase;letter-spacin
 .mast .word{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(20px,5vw,30px);line-height:1;letter-spacing:-.01em}
 .mast .word em{font-style:normal;color:var(--accent-ink)}
 .mast .city{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(30px,9vw,56px);line-height:.95;text-transform:uppercase;margin-top:6px;color:var(--accent-ink);overflow-wrap:normal;white-space:nowrap}
-.mast .city.long{font-size:clamp(24px,6.6vw,56px)}
+.mast .city.long{font-size:clamp(24px,6.6vw,48px)}
 .mast .sub{font-family:var(--cond);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
 .plate{flex:none;border:2.5px solid var(--on-accent);background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 1px var(--accent);border-radius:3px;width:66px;text-align:center;font-family:var(--cond);line-height:1}
 .plate b{display:block;font-size:26px;font-weight:700;padding:5px 0 3px;border-bottom:2.5px solid var(--on-accent)}
@@ -74,7 +74,7 @@ h3{font-family:var(--cond);font-size:13px;text-transform:uppercase;letter-spacin
 .upd{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:-8px}
 
 /* city switcher */
-.views{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.7)}
+.views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.7)}
 @media (max-width:620px){.views{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .views button{--c:#f2f1f4;font:700 14px/1.1 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:0;border-radius:9px;min-height:44px;padding:6px 4px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
 .views button i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
@@ -114,8 +114,9 @@ h3{font-family:var(--cond);font-size:13px;text-transform:uppercase;letter-spacin
 .find .row{display:flex;gap:8px;min-width:0}
 .find input{flex:1 1 0;width:0;min-width:0;font:600 18px var(--cond);letter-spacing:.04em;text-transform:uppercase;padding:10px 12px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)}
 .find input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.find button{flex:none;font:700 15px var(--sans);border:0;border-radius:10px;padding:0 18px;min-height:46px;background:var(--accent);color:var(--on-accent);cursor:pointer}
-.find button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.find>*{min-width:0}
+.find form button{flex:none;font:700 15px var(--sans);border:0;border-radius:10px;padding:0 18px;min-height:46px;background:var(--accent);color:var(--on-accent);cursor:pointer}
+.find form button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .find .msg{font-size:13.5px;color:var(--ink-2)}
 .me{border:2px solid var(--accent)}
 .me-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
@@ -128,7 +129,7 @@ h3{font-family:var(--cond);font-size:13px;text-transform:uppercase;letter-spacin
 .nudge{margin-top:12px;background:var(--accent-soft);border-radius:10px;padding:12px 14px;font-size:15px;display:grid;gap:4px}
 .nudge b{font-size:17px}
 .split{display:grid;gap:7px;margin-top:12px}
-.split .r{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;align-items:center;gap:10px;font-size:14px}
+.split .r{display:grid;grid-template-columns:86px minmax(0,1fr) 22px 92px;align-items:center;gap:10px;font-size:14px}
 .split .r.on{font-weight:700}
 .split .r span:first-child{font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .split .r b{text-align:right}
@@ -232,6 +233,36 @@ td.g{font-size:14px;font-weight:600;color:var(--good);padding-top:12px}
 .earned .chip{font-size:12.5px;padding:2px 8px}
 .review select{font:500 16px var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 8px;max-width:100%}
 .review .rw{padding:10px 0}
+/* tabs + my code & link (Lauren 30/12: same as the XXL city pages) */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 16px -10px rgba(0,0,0,.7)}
+.tabs button{flex:1 1 40%;font:700 14px/1.15 var(--cond);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:0;border-radius:9px;padding:10px 6px;min-height:44px;cursor:pointer;min-width:0}
+.tabs button:hover{color:var(--ink);background:var(--surface-2)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:640px){.tabs button{flex:1 1 0}}
+.tabp{display:grid;gap:18px;min-width:0}
+.tabp>*{min-width:0}
+.mlb{font:700 14px var(--sans);border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;white-space:nowrap}
+.mlb.pink{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mlb.sm{padding:5px 8px;font-size:13px;min-height:38px;border-color:var(--c,var(--line))}
+.mlb.ok{background:var(--good);border-color:var(--good);color:var(--bg)}
+.mlb:focus-visible,.ml-all summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#me{display:flex;flex-direction:column}
+#me .nudge{order:2}
+.ml-main{display:grid;gap:8px;margin-top:12px}
+.ml-url{font-size:13px;color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.nol{font-size:12.5px;color:var(--muted);text-align:center}
+.mylink{display:grid;gap:12px}
+.mylink .sec-h{margin-bottom:0}
+.mylink p{margin:0;font-size:14px;color:var(--ink-2)}
+.mylink input{width:100%;font:600 18px var(--cond);letter-spacing:.04em;text-transform:uppercase;padding:10px 12px;min-height:46px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink)}
+.mylink input:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.ml-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;padding:8px 0;border-bottom:1px solid var(--grid)}
+.ml-row .code{font-size:17px;overflow-wrap:anywhere}
+.ml-row.on .code{color:var(--accent-ink)}
+.ml-row div{display:flex;flex-wrap:wrap;gap:6px}
+.ml-all summary{cursor:pointer;list-style:none;font:600 13.5px var(--sans);color:var(--ink-2);border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center}
+.ml-all summary::-webkit-details-marker{display:none}
 footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px;border-top:1px solid var(--line)}
 @media (prefers-reduced-motion:no-preference){.bar i{transition:width .4s ease}}
 </style>
@@ -251,6 +282,49 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
 
   <section class="panel winc" id="winc" hidden aria-label="This week's incentive"></section>
 
+  <section class="panel find me" aria-labelledby="chk-h">
+    <h2 id="chk-h">Check your sales &amp; copy your link</h2>
+    <form class="row" id="find-form" autocomplete="off">
+      <input id="code-in" list="codes" aria-label="Your promo code" placeholder="e.g. YOURNAMEDG" aria-describedby="find-msg" spellcheck="false" autocapitalize="characters">
+      <datalist id="codes"></datalist>
+      <button type="submit">Check</button>
+    </form>
+    <div class="msg" id="find-msg">Type your promo code to see your sales in each city and copy your links.</div>
+    <div id="me" hidden aria-live="polite"></div>
+    <div class="wclear" id="me-clear" style="margin-top:0" hidden><button type="button" data-clear>Not your code? Click here to clear</button></div>
+  </section>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="t-week" data-tab="week" aria-controls="tp-week" aria-selected="true">Last week</button>
+    <button type="button" role="tab" id="t-link" data-tab="link" aria-controls="tp-link" aria-selected="false" tabindex="-1">My code &amp; link</button>
+    <button type="button" role="tab" id="t-team" data-tab="team" aria-controls="tp-team" aria-selected="false" tabindex="-1">Campaign at a glance</button>
+    <button type="button" role="tab" id="t-won" data-tab="won" aria-controls="tp-won" aria-selected="false" tabindex="-1">Incentives won</button>
+  </nav>
+
+  <div class="tabp" id="tp-week" role="tabpanel" aria-labelledby="t-week">
+    <section class="panel review" id="last-sec" hidden aria-labelledby="last-h"></section>
+  </div>
+
+  <div class="tabp" id="tp-link" role="tabpanel" aria-labelledby="t-link" hidden>
+    <section class="panel mylink" aria-labelledby="ml-h">
+      <div class="sec-h"><h2 id="ml-h">My code &amp; link</h2><p id="ml-sub"></p></div>
+      <p>Find your code, then copy your ticket link and share it with your crew.</p>
+      <input id="ml-q" type="search" aria-label="Type your code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. YOURNAMEDG">
+      <div id="ml-res" aria-live="polite"></div>
+      <details class="ml-all"><summary id="ml-sum"></summary><div id="ml-all"></div></details>
+      <p class="muted">Can't see your code? Send us a DM on Instagram and we'll sort it.</p>
+    </section>
+  </div>
+
+  <div class="tabp" id="tp-won" role="tabpanel" aria-labelledby="t-won" hidden>
+    <section class="panel me" id="mywon" hidden aria-live="polite"></section>
+    <section class="panel" id="won-sec" hidden aria-labelledby="won-h">
+      <div class="sec-h"><h2 id="won-h">Incentives won</h2><p>Every afterparty incentive, newest first</p></div>
+      <div id="won"></div>
+    </section>
+  </div>
+
+  <div class="tabp" id="tp-team" role="tabpanel" aria-labelledby="t-team" hidden>
   <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
 
   <section class="panel" id="cities-sec" aria-labelledby="cities-h">
@@ -259,20 +333,6 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
     <div class="share" id="share" aria-hidden="true"></div>
   </section>
   <section class="panel" id="city-sec" hidden></section>
-
-  <section class="panel review" id="last-sec" hidden aria-labelledby="last-h"></section>
-
-  <section class="panel find" aria-label="Find your code">
-    <label for="code-in">Find your code</label>
-    <form class="row" id="find-form" autocomplete="off">
-      <input id="code-in" list="codes" placeholder="e.g. YOURNAMEDG" aria-describedby="find-msg" spellcheck="false" autocapitalize="characters">
-      <datalist id="codes"></datalist>
-      <button type="submit">Show me</button>
-    </form>
-    <div class="msg" id="find-msg">Type the promo code you share with your crew to see your afterparty sales, rank and city split.</div>
-  </section>
-  <section class="panel me" id="me" hidden aria-live="polite"></section>
-  <div class="wclear" id="me-clear" hidden><button type="button" data-clear>Not your code? Click here to clear</button></div>
 
   <section class="panel" aria-labelledby="lb-h">
     <div class="sec-h"><h2 id="lb-h">Leaderboard</h2><p id="lb-sub"></p></div>
@@ -286,16 +346,12 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
     <button type="button" class="more" id="more" hidden></button>
   </section>
 
-  <section class="panel" id="won-sec" hidden aria-labelledby="won-h">
-    <div class="sec-h"><h2 id="won-h">Incentive winners</h2><p>Every afterparty incentive, newest first</p></div>
-    <div id="won"></div>
-  </section>
-
   <section class="panel" aria-labelledby="ch-h">
     <div class="sec-h"><h2 id="ch-h">Tickets per day</h2><p id="ch-sub"></p></div>
     <div class="chart-wrap" id="chart-wrap"><svg id="chart" role="img" aria-label=""></svg><div class="tip" id="tip" hidden></div></div>
     <div class="legend" id="legend"></div>
   </section>
+  </div>
 
   <footer>
     <div>A sale counts when an afterparty ticket is bought with your code. The overview adds all five afterparties together; each city tab shows that afterparty only.</div>
@@ -303,7 +359,7 @@ footer{color:var(--muted);font-size:12.5px;display:grid;gap:4px;padding-top:12px
   </footer>
 </div>
 
-<script id="ap-data" type="application/json">{"title":"DG XXL Afterparty Promoters","generated":"Mon 21 Dec, 8:34am (Melbourne time)","as_of":"2026-12-21 08:34","first_day":"2026-12-03","today":"2026-12-21","cities":[{"key":"PERTH","name":"Perth","short":"PER","date":"2027-01-15","time":"22:00","theme":{"accent":"#ffc02e","accent-ink":"#ffc02e","accent-soft":"#3d2e0c","bar-soft":"#8a6a1c","on-accent":"#120f14","glow":"rgba(245,180,40,.32)"}},{"key":"SYDNEY","name":"Sydney","short":"SYD","date":"2027-01-16","time":"22:00","theme":{"accent":"#ff4d3d","accent-ink":"#ff4d3d","accent-soft":"#401512","bar-soft":"#8a2e25","on-accent":"#120f14","glow":"rgba(235,60,40,.38)"}},{"key":"BRISBANE","name":"Brisbane","short":"BNE","date":"2027-01-22","time":"22:00","theme":{"accent":"#3dd67a","accent-ink":"#3dd67a","accent-soft":"#123522","bar-soft":"#227a48","on-accent":"#120f14","glow":"rgba(50,200,110,.30)"}},{"key":"MELBOURNE","name":"Melbourne","short":"MEL","date":"2027-01-23","time":"22:00","theme":{"accent":"#a978ff","accent-ink":"#a978ff","accent-soft":"#2e1d4a","bar-soft":"#5a3f8c","on-accent":"#120f14","glow":"rgba(150,95,240,.40)"}},{"key":"ADELAIDE","name":"Adelaide","short":"ADL","date":"2027-01-24","time":"22:00","theme":{"accent":"#45a8ff","accent-ink":"#45a8ff","accent-soft":"#0f2a44","bar-soft":"#22598c","on-accent":"#120f14","glow":"rgba(60,150,245,.36)"}}],"mono":{"accent":"#f2f1f4","accent-ink":"#f2f1f4","accent-soft":"#2a282e","bar-soft":"#6d6a73","on-accent":"#0e0d10","glow":"rgba(255,255,255,.09)"},"week_hour":0,"weeks":[{"label":"Mon 30 Nov \u2013 Sun 6 Dec","start":"2026-11-30 00:00","end_ts":"2026-12-07 00:00","end_date":"2026-12-07"},{"label":"Mon 7 \u2013 Sun 13 Dec","start":"2026-12-07 00:00","end_ts":"2026-12-14 00:00","end_date":"2026-12-14"},{"label":"Mon 14 \u2013 Sun 20 Dec","start":"2026-12-14 00:00","end_ts":"2026-12-21 00:00","end_date":"2026-12-21"},{"label":"Mon 21 \u2013 Sun 27 Dec","start":"2026-12-21 00:00","end_ts":"2026-12-28 00:00","end_date":"2026-12-28"}],"promoters":[{"code":"LANADG","s":[["2026-12-10 15:23",1,2],["2026-12-15 12:15",2,3],["2026-12-15 17:50",2,1],["2026-12-18 02:27",1,2]]},{"code":"LCHYDG","s":[["2026-12-03 14:04",0,1],["2026-12-03 14:16",0,1],["2026-12-03 15:03",0,1],["2026-12-03 16:23",0,1],["2026-12-04 12:12",0,1],["2026-12-18 14:32",0,1],["2026-12-18 19:11",0,1]]},{"code":"BEKKDG","s":[["2026-12-03 23:59",0,2],["2026-12-04 08:23",0,2],["2026-12-18 19:33",0,2]]},{"code":"DJTRAXONDG","s":[["2026-12-04 20:41",0,5]]},{"code":"LREXDG","s":[["2026-12-14 20:18",2,1],["2026-12-18 20:31",2,2]]},{"code":"BENNYDJ","s":[["2026-12-08 08:40",2,2]]},{"code":"CAITLYN14DG","s":[["2026-12-03 17:26",1,2]]},{"code":"ELIZABETHDG","s":[["2026-12-17 18:47",0,2]]},{"code":"KODA10DG","s":[["2026-12-03 21:28",0,1],["2026-12-08 20:04",0,1]]},{"code":"LACEYDG","s":[["2026-12-03 22:34",0,2]]},{"code":"OLDDUCKRAVERSDG","s":[["2026-12-03 18:42",1,2]]},{"code":"TDOGDG","s":[["2026-12-17 19:58",2,2]]},{"code":"ANTONDG","s":[["2026-12-03 15:33",0,1]]},{"code":"FELIXXDG","s":[["2026-12-13 18:02",3,1]]},{"code":"FRAZERDG","s":[["2026-12-11 11:57",2,1]]},{"code":"JAZDG","s":[["2026-12-03 16:05",0,1]]},{"code":"LANAMELBDG","s":[["2026-12-04 23:05",3,1]]},{"code":"NICKYDG","s":[["2026-12-05 00:26",3,1]]},{"code":"STEVEHDG","s":[["2026-12-03 17:09",3,1]]},{"code":"WINGSDG","s":[["2026-12-03 17:21",3,1]]}],"incentives":[{"id":"2026-12-21-cash3","name":"$50 cash bonus","rule":"Make 3 afterparty sales this week and earn a $50 cash bonus. Sales across all five afterparties count together.","city":"ALL","starts":"2026-12-14 00:00","ends":"2026-12-21 00:00","tiers":[{"min":3,"reward":"$50 cash bonus"}],"source":"Lauren 15/12","added":"Lauren 15/12 1:08pm Melbourne: 'if anyone makes 3 sales this week = $50 CASH BONUS - put a bit on the promoter dashboard'. Week Mon 14 - Sun 20 Dec, midnight to midnight Melbourne; a promoter's afterparty sales in every city add up (collective team). On top of the standing 5 sales = 1 free ticket."},{"id":"2026-12-28-drinks","name":"Drink cards","rule":"For every sale you get a drink card","city":"ALL","starts":"2026-12-21 00:00","ends":"2026-12-28 00:00","tiers":[{"min":1,"reward":"1 drink card per sale"}],"mode":"per_sale","unit":"drink card","units":"drink cards","source":"Lauren 21/12","added":"Lauren 21/12 11:10am Melbourne: 'for the afterparty, last weeks incentives was the $50 cash bonus and this one is for every sale is a drink card same as xxl main events'. Week Mon 21 - Sun 27 Dec midnight to midnight Melbourne; a promoter's afterparty sales in every city add up; drink cards = sales (mode per_sale, as on the XXL pages)."}]}</script>
+<script id="ap-data" type="application/json">{"title":"DG XXL Afterparty Promoters","generated":"Wed 30 Dec, 3:17pm (Melbourne time)","as_of":"2026-12-30 15:17","first_day":"2026-12-03","today":"2026-12-30","cities":[{"key":"PERTH","name":"Perth","short":"PER","date":"2027-01-15","time":"22:00","theme":{"accent":"#ffc02e","accent-ink":"#ffc02e","accent-soft":"#3d2e0c","bar-soft":"#8a6a1c","on-accent":"#120f14","glow":"rgba(245,180,40,.32)"}},{"key":"SYDNEY","name":"Sydney","short":"SYD","date":"2027-01-16","time":"22:00","theme":{"accent":"#ff4d3d","accent-ink":"#ff4d3d","accent-soft":"#401512","bar-soft":"#8a2e25","on-accent":"#120f14","glow":"rgba(235,60,40,.38)"}},{"key":"BRISBANE","name":"Brisbane","short":"BNE","date":"2027-01-22","time":"22:00","theme":{"accent":"#3dd67a","accent-ink":"#3dd67a","accent-soft":"#123522","bar-soft":"#227a48","on-accent":"#120f14","glow":"rgba(50,200,110,.30)"}},{"key":"MELBOURNE","name":"Melbourne","short":"MEL","date":"2027-01-23","time":"22:00","theme":{"accent":"#a978ff","accent-ink":"#a978ff","accent-soft":"#2e1d4a","bar-soft":"#5a3f8c","on-accent":"#120f14","glow":"rgba(150,95,240,.40)"}},{"key":"ADELAIDE","name":"Adelaide","short":"ADL","date":"2027-01-24","time":"22:00","theme":{"accent":"#45a8ff","accent-ink":"#45a8ff","accent-soft":"#0f2a44","bar-soft":"#22598c","on-accent":"#120f14","glow":"rgba(60,150,245,.36)"}}],"mono":{"accent":"#f2f1f4","accent-ink":"#f2f1f4","accent-soft":"#2a282e","bar-soft":"#6d6a73","on-accent":"#0e0d10","glow":"rgba(255,255,255,.09)"},"week_hour":0,"weeks":[{"label":"Mon 30 Nov – Sun 6 Dec","start":"2026-11-30 00:00","end_ts":"2026-12-07 00:00","end_date":"2026-12-07"},{"label":"Mon 7 – Sun 13 Dec","start":"2026-12-07 00:00","end_ts":"2026-12-14 00:00","end_date":"2026-12-14"},{"label":"Mon 14 – Sun 20 Dec","start":"2026-12-14 00:00","end_ts":"2026-12-21 00:00","end_date":"2026-12-21"},{"label":"Mon 21 – Sun 27 Dec","start":"2026-12-21 00:00","end_ts":"2026-12-28 00:00","end_date":"2026-12-28"},{"label":"Mon 28 Dec – Sun 3 Jan","start":"2026-12-28 00:00","end_ts":"2027-01-04 00:00","end_date":"2027-01-04"}],"promoters":[{"code":"LANADG","s":[["2026-12-10 15:23",1,2],["2026-12-15 12:15",2,3],["2026-12-15 17:50",2,1],["2026-12-18 02:27",1,2],["2026-12-21 20:58",2,1]]},{"code":"LCHYDG","s":[["2026-12-03 14:04",0,1],["2026-12-03 14:16",0,1],["2026-12-03 15:03",0,1],["2026-12-03 16:23",0,1],["2026-12-04 12:12",0,1],["2026-12-18 14:32",0,1],["2026-12-18 19:11",0,1]]},{"code":"BEKKDG","s":[["2026-12-03 23:59",0,2],["2026-12-04 08:23",0,2],["2026-12-18 19:33",0,2],["2026-12-25 19:03",0,1],["2026-12-25 21:12",0,1]]},{"code":"DJTRAXONDG","s":[["2026-12-04 20:41",0,5]]},{"code":"LREXDG","s":[["2026-12-14 20:18",2,1],["2026-12-18 20:31",2,2]]},{"code":"BENNYDJ","s":[["2026-12-08 08:40",2,2],["2026-12-22 18:02",3,1],["2026-12-29 20:58",0,2]]},{"code":"CAITLYN14DG","s":[["2026-12-03 17:26",1,2]]},{"code":"ELIZABETHDG","s":[["2026-12-17 18:47",0,2]]},{"code":"KODA10DG","s":[["2026-12-03 21:28",0,1],["2026-12-08 20:04",0,1],["2026-12-24 10:47",0,1]]},{"code":"LACEYDG","s":[["2026-12-03 22:34",0,2],["2026-12-23 20:14",0,1]]},{"code":"OLDDUCKRAVERSDG","s":[["2026-12-03 18:42",1,2],["2026-12-21 15:17",1,2],["2026-12-28 13:55",1,1]]},{"code":"TDOGDG","s":[["2026-12-17 19:58",2,2],["2026-12-29 16:14",2,1]]},{"code":"ANTONDG","s":[["2026-12-03 15:33",0,1],["2026-12-29 12:50",0,1]]},{"code":"FELIXXDG","s":[["2026-12-13 18:02",3,1]]},{"code":"FRAZERDG","s":[["2026-12-11 11:57",2,1],["2026-12-29 20:30",2,2]]},{"code":"JAZDG","s":[["2026-12-03 16:05",0,1]]},{"code":"LANAMELBDG","s":[["2026-12-04 23:05",3,1],["2026-12-29 15:59",3,4]]},{"code":"NICKYDG","s":[["2026-12-05 00:26",3,1]]},{"code":"STEVEHDG","s":[["2026-12-03 17:09",3,1]]},{"code":"WINGSDG","s":[["2026-12-03 17:21",3,1]]},{"code":"MARTINDJ","s":[["2026-12-29 17:14",2,2],["2026-12-29 17:42",2,2]]},{"code":"EMILYDG","s":[["2026-12-27 10:28",1,2],["2026-12-27 12:43",1,1]]},{"code":"ZOEYDG","s":[["2026-12-29 04:45",0,2]]},{"code":"ADIDG","s":[["2026-12-29 12:29",2,1]]},{"code":"BELLADG","s":[["2026-12-28 18:44",2,1]]},{"code":"DIPTI10DG","s":[["2026-12-24 16:57",3,1]]},{"code":"TIGANIDG","s":[["2026-12-24 05:25",2,1]]}],"incentives":[{"id":"2026-12-21-cash3","name":"$50 cash bonus","rule":"Make 3 afterparty sales this week and earn a $50 cash bonus.","city":"ALL","starts":"2026-12-14 00:00","ends":"2026-12-21 00:00","tiers":[{"min":3,"reward":"$50 cash bonus"}],"source":"Lauren 15/12"},{"id":"2026-12-28-drinks","name":"Drink cards","rule":"For every sale you get a drink card","city":"ALL","starts":"2026-12-21 00:00","ends":"2026-12-28 00:00","tiers":[{"min":1,"reward":"1 drink card per sale"}],"mode":"per_sale","unit":"drink card","units":"drink cards","source":"Lauren 21/12"},{"id":"2027-01-04-doubleexpress","name":"Double Express GA","rule":"Make 3 or more afterparty sales for the same city from Wed 30 Dec to Sun 3 Jan and get Express GA for you and a friend.","per_city":true,"perks":["⚡ Express Entry – Skip the gate queue","🍹 Express Bar Access – Skip the bar queues"],"city":"ALL","span":"from Wed 30 Dec to Sun 3 Jan","starts":"2026-12-30 00:00","ends":"2027-01-04 00:00","tiers":[{"min":3,"reward":"Double Express GA"}],"source":"Lauren 30/12"}],"links":{"base":"https://megatix.com.au/events/dangerous-goods-xxl-official-afterparty-","codes":{"PERTH":["MADDIEDG","BRONTEDG","CHELSEADG","AMBRO5","LACHIMDG","LCHYDG","ELIZABETHDG","KEVSKIIDG","ZOEYDG","JESSDG","LANKYDG","FINNDG","DJTRAXONDG","OCLEIGHDG","LACEYDG","BEKKDG","CARMENDG","STEPHPDG","YEEUN5","ANTONDG","JAZDG","KODA10DG","SOSO22DG","INDIDG","BLAKEYDG","BENNYDJ","RHYSIEDG","NOCTZDJ","SHARKRADG","KINGMAKERSDG","ARMYDG"],"SYDNEY":["HARRYMLHDG","ROCHELLEDG","AALIYAHDG","LANADG","IZZYCDG","SHAYAFDG","EMILYDG","OLDDUCKRAVERSDG","JXIDEDG","CAITLYN14DG","RMNDG","OHYECHLODG","RAZEDG","ENGLISHDG","SAMDG","BENNYDJ","SIDNEYDG","TLWDG","TAYLORJDG","EMEDG","XENODG","PARTYDG","LIZZYDG","LENADG","BEKKDG","AALAM13DG"],"BRISBANE":["ADLAY26DG","MARTINDJ","LANADG","TDYERDG","TIGANIDG","FUKVYXFDG","TDOGDG","THEEKSTA63DG","RAE27DG","LREXDG","ADIDG","BELLADG","KENZDG","FRAZERDG","BENNYDJ","CHRISTINADG","THOMASDG27DG","WILLPOWERDJ","DIPPYDG","JOHNDDG","LUCYDG","PARTYDG","RICHARDODG","HORVATDG","KTTLADDG","BEKKDG","KATYDG"],"MELBOURNE":["BENNYDJ","ALEXTDG","KIPROMOTERDG","LEIGIONDG","WINGSDG","LANAMELBDG","CHELSEAGSDG","FELIXXDG","STEVEHDG","DIPTI10DG","CRASHDG","JAMEYDG","CHAPPYYDG","LXDG","BRIDGETSTIX5","DUNEEDG","HAYDENDG","TORZADG","KEYSHAWNDG","STORMYDG","SANDERSDG","PARKERDG","HALEYDG","B3LADG","CHLOEMDG","CAMDG","NICKYDG","SHAEDG","ASTERDG","JXIDEDG","MAYYY10DG","PARTYDG","JASSDG","AVA10DG","DECOSTADG","BEKKDG"],"ADELAIDE":["TORI5","LAYLADG","STARRETVDG","SAMDGXXLAPDG","BENNYDJ","KFOXXDG","ANGUSDG","BEKKDG","CHELSCHERIEDG"]}}}</script>
 <script>
 {
 const D = JSON.parse(document.getElementById('ap-data').textContent);
@@ -319,6 +375,9 @@ function dateList(a, b){ const out = []; const d = new Date(a + 'T12:00:00Z'), e
 const DAYS = dateList(D.first_day, D.today);
 const weekOf = t => { for (let i = W.length - 1; i >= 0; i--) if (t >= W[i].start) return i; return 0; };
 const P = D.promoters.map(p => ({code: p.code, s: p.s.map(([t, ci, n]) => ({t, ci, n, d: t.slice(0, 10), w: weekOf(t)}))}));
+// every code on the afterparty codes sheet, with its ticket link per city; codes with no sales yet join the list on 0
+const L = D.links, hasLink = (k, key) => (L.codes[key] || []).includes(k), linkFor = (k, key) => L.base + key.toLowerCase() + '?discount=' + encodeURIComponent(k), citiesOf = k => C.filter(c => hasLink(k, c.key));
+Object.values(L.codes).flat().forEach(k => { if (!P.some(p => p.code === k)) P.push({code: k, s: []}); });
 const byCode = Object.fromEntries(P.map(p => [p.code, p]));
 const MELNOW = (() => { try { const p = Object.fromEntries(new Intl.DateTimeFormat('en-AU', {timeZone: 'Australia/Melbourne', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date()).map(x => [x.type, x.value])); return p.year + '-' + p.month + '-' + p.day; } catch(_) { return D.today; } })();
 const daysTo = d => Math.round((new Date(d + 'T12:00:00Z') - new Date(MELNOW + 'T12:00:00Z')) / 864e5);
@@ -408,7 +467,11 @@ function incWin(x){
 }
 const incTiers = x => (x.tiers || []).slice().sort((a, b) => a.min - b.min);
 const incCity = x => x.city && x.city !== 'ALL' ? ciOf(x.city) : -1;
-const incCounts = x => { const ci = incCity(x); return Object.fromEntries(P.map(p => [p.code, sum(p, s => (ci < 0 || s.ci === ci) && s.t >= x.starts && s.t < x.ends)])); };
+// per_city incentives: cities never add together. A city page counts that city; elsewhere it's the promoter's best single city
+const incIn = (x, p, ci) => sum(p, s => (ci < 0 || s.ci === ci) && s.t >= x.starts && s.t < x.ends);
+const incCounts = (x, key) => { const ci = x.per_city && key && key !== 'ALL' ? ciOf(key) : incCity(x); return Object.fromEntries(P.map(p => [p.code, x.per_city && ci < 0 ? Math.max(...C.map((c, i) => incIn(x, p, i))) : incIn(x, p, ci)])); };
+const incWhere = (x, code) => x.per_city ? ' · ' + C.filter((c, i) => incIn(x, byCode[code], i) >= incTiers(x)[0].min).map(c => c.name).join(', ') : '';
+const incPlace = x => x.per_city ? 'for ' + (S.v === 'ALL' ? 'your top city' : cityOf(S.v).name) + ' ' : '';
 const running = () => (D.incentives || []).filter(x => x.starts <= D.as_of && D.as_of < x.ends);
 const plateOf = x => { if (isPer(x)) return ['+1', 'PER SALE']; const t = incTiers(x); return t.length && t[0].min > 1 ? [t[0].min + '+', 'SALES'] : ['ALL', 'SALES']; };
 // Lauren 21/12: drink cards, same as the XXL pages - every afterparty sale earns one, so a promoter's drink cards = their sales this week
@@ -420,7 +483,7 @@ function renderInc(){
   const el = $('#winc'), run = running();
   if (!run.length){ el.hidden = true; el.innerHTML = ''; return; }
   el.innerHTML = `<span class="label">This week's incentive · ${run.some(x => incCity(x) < 0) ? 'all afterparties' : esc(C[incCity(run[0])].name)}</span><div>` + run.map(x => {
-    const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, cnt = incCounts(x), [pb, pt] = plateOf(x);
+    const tiers = incTiers(x), mn = tiers.length ? tiers[0].min : 1, cnt = incCounts(x, S.v), [pb, pt] = plateOf(x);
     const rows = Object.entries(cnt).filter(z => z[1] > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     if (isPer(x)) { const tot = rows.reduce((t, z) => t + z[1], 0), n = cnt[S.me] || 0;
       const mine = S.me ? `<div class="wme"><b>${esc(S.me)}: ${esc(unitN(x, n))} so far</b><span>${n ? n + ' afterparty sale' + (n === 1 ? '' : 's') + ' this week = ' + esc(unitN(x, n)) + ' · your next sale makes it ' + (n + 1) : 'Your first afterparty sale this week earns your first ' + esc(x.unit || 'drink card')}</span></div>` : '';
@@ -432,12 +495,12 @@ function renderInc(){
     const q = rows.filter(z => z[1] >= mn), close = rows.filter(z => z[1] < mn).slice(0, 8);
     let mine = '';
     if (S.me){ const n = cnt[S.me] || 0, g = progress(x, n);
-      mine = `<div class="wme"><b>${esc(S.me)}: ${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales so far this week</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }
+      mine = `<div class="wme"><b>${esc(S.me)}: ${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales ${esc(incPlace(x))}so far ${esc(x.span || 'this week')}</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }
     return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b">
-      <div class="rw-n">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}${incCity(x) < 0 ? ' · every city counts' : ''}</div>
-      ${tiers.length ? `<ul class="tl">${tiers.map(t => `<li><span>${t.min}+ afterparty sales this week</span><b>${esc(t.reward)}</b></li>`).join('')}</ul>` : ''}
-      ${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}${mine}
-      <div class="rw-q">${q.length ? `<p>Qualified so far (${q.length})</p><div class="chips">${q.map(z => `<span class="chip ok ${z[0] === S.me ? 'me' : ''}">${esc(z[0])} <small>${z[1]} sales ✓</small></span>`).join('')}</div>` : `<span class="rw-none">Nobody has hit ${mn} yet. Be the first!</span>`}
+      <div class="rw-n">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}${incCity(x) < 0 ? (x.per_city ? ' · each city counts separately' : ' · every city counts') : ''}</div>
+      ${tiers.length ? `<ul class="tl">${tiers.map(t => `<li><span>${t.min}+ sales ${x.per_city ? 'for one city ' : ''}${esc(x.span ? 'by Sunday' : 'this week')}</span><b>${esc(t.reward)}</b></li>`).join('')}</ul>` : ''}
+      ${(x.perks || []).length ? `<ul class="tl">${x.perks.map(k => `<li><span>${esc(k)}</span></li>`).join('')}</ul>` : ''}${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}${mine}
+      <div class="rw-q">${q.length ? `<p>Qualified so far (${q.length})</p><div class="chips">${q.map(z => `<span class="chip ok ${z[0] === S.me ? 'me' : ''}">${esc(z[0])} <small>${z[1]} sales${S.v === 'ALL' ? esc(incWhere(x, z[0])) : ''} ✓</small></span>`).join('')}</div>` : `<span class="rw-none">Nobody has hit ${mn} yet. Be the first!</span>`}
       ${close.length ? `<p>On the way</p><div class="chips">${close.map(z => `<span class="chip ${z[0] === S.me ? 'me' : ''}">${esc(z[0])} <small>${z[1]} sale${z[1] === 1 ? '' : 's'} · ${mn - z[1]} to go</small></span>`).join('')}</div>` : ''}</div>
     </div></div>`; }).join('') + '</div>';
   el.hidden = false;
@@ -454,7 +517,7 @@ function wonRow(x){ { const tiers = incTiers(x), mn = tiers.length ? tiers[0].mi
       return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b"><div class="rw-n" style="font-size:17px">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}</div>${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}
       <div class="rw-q">${w.length ? `<p>${esc(unitN(x, tot))} earned · ${w.length} promoter${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${esc(unitN(x, z[1]))}</small></span>`).join('')}</div>` : `<span class="rw-none">No ${esc(x.units || 'drink cards')} earned this time</span>`}</div></div></div>`; }
     return `<div class="rw"><div class="iplate" aria-hidden="true"><b>${esc(pb)}</b><span>${esc(pt)}</span></div><div class="rw-b"><div class="rw-n" style="font-size:17px">${esc(x.name)}</div><div class="rw-w">${esc(incWin(x))}</div>${x.rule ? `<p class="rw-r">${esc(x.rule)}</p>` : ''}
-      <div class="rw-q">${w.length ? `<p>${w.length} winner${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${z[1]} sales${tiers.length > 1 ? ' · ' + esc(progress(x, z[1]).got.reward) : ''}</small></span>`).join('')}</div>` : '<span class="rw-none">Nobody qualified this time</span>'}</div></div></div>`; }
+      <div class="rw-q">${w.length ? `<p>${w.length} winner${w.length === 1 ? '' : 's'}</p><div class="chips">${w.map(z => `<span class="chip win">${esc(z[0])} <small>${z[1]} sales${esc(incWhere(x, z[0]))}${tiers.length > 1 ? ' · ' + esc(progress(x, z[1]).got.reward) : ''}</small></span>`).join('')}</div>` : '<span class="rw-none">Nobody qualified this time</span>'}</div></div></div>`; }
 }
 
 // ---- last week at a glance (Lauren 21/12: "need the afterparty page to have the same LAST WEEK AT A GLANCE section" as the city pages)
@@ -500,6 +563,7 @@ function renderLast(){
 
 // ---- my numbers
 function renderMe(){
+  renderLink(); renderMyWon();
   const box = $('#me'), p = S.me && byCode[S.me];
   $('#me-clear').hidden = !p;
   if (!p){ box.hidden = true; return; }
@@ -510,18 +574,50 @@ function renderMe(){
   if (!al.rank) nudge = `<b>Your first ${c ? esc(c.name) + ' ' : ''}afterparty sale puts you on the board</b><span>Share your code today.</span>`;
   else if (al.rank === 1) nudge = `<b>You're #1${c ? ' for ' + esc(c.name) : ' across all the afterparties'} 🔥</b><span>Keep it going.</span>`;
   else nudge = `<b>${al.gap} more sale${al.gap === 1 ? '' : 's'} to pass ${esc(al.above.p.code)}</b><span>That moves you up to #${al.above.rank}${c ? ' in ' + esc(c.name) : ''}.</span>`;
-  const sp = split(p), mx = Math.max(1, ...sp);
+  const sp = split(p), mx = Math.max(1, ...sp), own = citiesOf(p.code), main = c ? (hasLink(p.code, c.key) ? c : null) : (own.length === 1 ? own[0] : null);
   box.innerHTML = `
-    <div class="me-top"><div><div class="label">Your afterparty numbers</div><div class="me-code">${esc(p.code)}</div></div><button type="button" class="clear" data-clear>Not you?</button></div>
+    <div class="me-top" style="margin-top:6px"><div><div class="label">Your afterparty numbers</div><div class="me-code">${esc(p.code)}</div></div><button type="button" class="clear" data-clear>Not you?</button></div>
+    ${main ? `<div class="ml-main"><div class="ml-url">${esc(linkFor(p.code, main.key))}</div><button type="button" class="mlb pink" data-copy="${esc(linkFor(p.code, main.key))}">Copy my ${esc(main.name)} link</button></div>` : c ? `<p class="muted" style="margin:10px 0 0;font-size:14px">${esc(p.code)} isn't set up for the ${esc(c.name)} afterparty yet. Message the team if you'd like to promote it.</p>` : ''}
     <div class="stats">
       <div><span class="label">${c ? esc(c.name) + ' afterparty' : 'All afterparties'}</span><span class="v num">${fmt(al.v)}</span><span class="rk">${rk(al)}</span></div>
       <div><span class="label">This week</span><span class="v num">${fmt(wk.v)}</span><span class="rk">${wk.rank ? '#' + wk.rank + ' this week' : 'No sales yet this week'}</span></div>
     </div>
-    ${running().map(x => { const n = incCounts(x)[p.code] || 0; if (isPer(x)) return `<div class="nudge"><span class="label">${esc(x.name)} · ${esc(incWin(x))}</span><b>${esc(unitN(x, n))} so far</b><span>${n ? n + ' afterparty sale' + (n === 1 ? '' : 's') + ' this week = ' + esc(unitN(x, n)) + '. Every sale adds one more.' : 'Your first afterparty sale this week earns your first ' + esc(x.unit || 'drink card') + '.'}</span></div>`; const g = progress(x, n); return `<div class="nudge"><span class="label">${esc(x.name)} · ${esc(incWin(x))}</span><b>${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales this week${incCity(x) < 0 ? ', every city counts' : ''}</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }).join('')}
+    ${running().map(x => { const n = incCounts(x, S.v)[p.code] || 0; if (isPer(x)) return `<div class="nudge"><span class="label">${esc(x.name)} · ${esc(incWin(x))}</span><b>${esc(unitN(x, n))} so far</b><span>${n ? n + ' afterparty sale' + (n === 1 ? '' : 's') + ' this week = ' + esc(unitN(x, n)) + '. Every sale adds one more.' : 'Your first afterparty sale this week earns your first ' + esc(x.unit || 'drink card') + '.'}</span></div>`; const g = progress(x, n); return `<div class="nudge"><span class="label">${esc(x.name)} · ${esc(incWin(x))}</span><b>${esc(g.msg)}</b><span>${n} of ${g.goal} afterparty sales ${esc(incPlace(x))}${esc(x.span || 'this week')}${x.per_city ? '. Each city counts separately.' : incCity(x) < 0 ? ', every city counts' : ''}</span><div class="bar"><i style="width:${g.pct}%"></i></div></div>`; }).join('')}
     <div class="nudge">${nudge}${c ? `<span class="muted" style="font-size:13.5px">All afterparties: ${fmt(team.v)} ticket${team.v === 1 ? '' : 's'}${team.rank ? ', #' + team.rank + ' across the team' : ''}.</span>` : ''}</div>
-    <h3 style="margin:14px 0 0">Your sales by city</h3>
-    <div class="split">${C.map((x, i) => `<div class="r ${c && c.key === x.key ? 'on' : ''}"><span style="color:${x.theme.accent}">${esc(x.name)}</span><div class="bar"><i style="width:${Math.round(100 * sp[i] / mx)}%;background:${x.theme.accent}"></i></div><b class="num">${sp[i]}</b></div>`).join('')}</div>`;
+    <h3 style="margin:14px 0 0">Your sales and links by city</h3>
+    <div class="split">${C.map((x, i) => `<div class="r ${c && c.key === x.key ? 'on' : ''}"><span style="color:${x.theme.accent}">${esc(x.name)}</span><div class="bar"><i style="width:${Math.round(100 * sp[i] / mx)}%;background:${x.theme.accent}"></i></div><b class="num">${sp[i]}</b>${hasLink(p.code, x.key) ? `<button type="button" class="mlb sm" style="--c:${x.theme.accent}" data-copy="${esc(linkFor(p.code, x.key))}" aria-label="Copy your ${esc(x.name)} link">Copy link</button>` : '<span class="nol">No link</span>'}</div>`).join('')}</div>`;
   box.hidden = false;
+}
+
+// ---- my code & link tab
+const linkRow = (k, c) => `<div class="ml-row ${k === S.me ? 'on' : ''}"><span class="code">${esc(k)}</span><div>${(c ? [c] : citiesOf(k)).map(x => `<button type="button" class="mlb sm" style="--c:${x.theme.accent}" data-copy="${esc(linkFor(k, x.key))}" aria-label="Copy the ${esc(x.name)} link for ${esc(k)}">${c ? 'Copy link' : 'Copy ' + esc(x.short)}</button>`).join('')}</div></div>`;
+function renderLink(){
+  const c = S.v === 'ALL' ? null : cityOf(S.v), what = c ? c.name : 'afterparty';
+  const codes = P.map(p => p.code).filter(k => c ? hasLink(k, c.key) : citiesOf(k).length).sort((a, b) => a.localeCompare(b));
+  const q = $('#ml-q').value.toUpperCase().replace(/\s+/g, ''), hits = q ? codes.filter(k => k.includes(q)).slice(0, 12) : codes.filter(k => k === S.me);
+  $('#ml-sub').textContent = codes.length + ' ' + what + ' codes';
+  $('#ml-res').innerHTML = hits.length ? hits.map(k => linkRow(k, c)).join('') : `<p class="muted">${q ? 'No ' + esc(what) + ' code matches ' + esc(q) + '.' : 'Start typing your code to get your link.'}</p>`;
+  $('#ml-sum').textContent = 'See all ' + codes.length + ' ' + what + ' codes, A–Z';
+  $('#ml-all').innerHTML = codes.map(k => linkRow(k, c)).join('');
+}
+function renderMyWon(){
+  const el = $('#mywon');
+  if (!S.me){ el.hidden = true; return; }
+  const w = (D.incentives || []).filter(x => x.ends <= D.as_of).sort((a, b) => b.ends.localeCompare(a.ends)).map(x => { const n = incCounts(x)[S.me] || 0, t = incTiers(x), mn = t.length ? t[0].min : 1; return n >= mn ? `<span class="chip win">${esc(isPer(x) ? unitN(x, n) : progress(x, n).got.reward)} <small>${esc(incWin(x))}</small></span>` : ''; }).filter(Boolean);
+  el.innerHTML = `<div class="label">Won by you</div><div class="me-code" style="margin:2px 0 10px">${esc(S.me)}</div>${w.length ? `<div class="chips">${w.join('')}</div>` : '<span class="muted">No afterparty incentives won yet.</span>'}`;
+  el.hidden = false;
+}
+async function copyLink(b){
+  const url = b.dataset.copy; let ok = false;
+  try { await navigator.clipboard.writeText(url); ok = true; } catch(_){}
+  if (!ok){ const t = document.createElement('textarea'); t.value = url; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch(_){} t.remove(); }
+  if (ok){ if (!b.dataset.lab) b.dataset.lab = b.textContent; b.textContent = 'Copied ✓'; b.classList.add('ok'); clearTimeout(b._t); b._t = setTimeout(() => { b.textContent = b.dataset.lab; b.classList.remove('ok'); }, 1600); return; }
+  const row = b.closest('.ml-row,.r,.ml-main');   // copying blocked in this browser: show the link to press and hold
+  if (row && !(row.nextElementSibling && row.nextElementSibling.classList.contains('ml-url'))){ const d = document.createElement('div'); d.className = 'ml-url'; d.textContent = url; row.after(d); }
+}
+function setTab(t, focus){
+  document.querySelectorAll('#tabs button').forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; $('#tp-' + b.dataset.tab).hidden = !on; if (on && focus) b.focus(); });
+  if (t === 'team') renderChart();
 }
 
 // ---- leaderboard
@@ -550,7 +646,7 @@ function periodName(){
 }
 function renderLB(){
   renderPick();
-  const b = board(S.m, S.i), sell = b.filter(x => x.v > 0), f = M[S.m].f(S.i);
+  const b = board(S.m, S.i).filter(x => x.v > 0 || S.v === 'ALL' || hasLink(x.p.code, S.v)), sell = b.filter(x => x.v > 0), f = M[S.m].f(S.i);
   $('#lb-sub').textContent = periodName() + (S.v === 'ALL' ? ' · all five afterparties' : ' · ' + cityOf(S.v).name + ' only');
   let list = S.all ? b : sell;
   if (!S.all && S.me && !list.find(x => x.p.code === S.me)){ const mine = findIn(b, S.me); if (mine) list = list.concat([mine]); }
@@ -604,21 +700,25 @@ function setView(v){
 }
 function setMe(code, fromUser){
   const msg = $('#find-msg');
-  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type the promo code you share with your crew to see your afterparty sales, rank and city split.'; renderInc(); renderLast(); renderMe(); renderLB(); return; }
+  if (code === null){ S.me = null; $('#code-in').value = ''; msg.textContent = 'Type your promo code to see your sales in each city and copy your links.'; renderInc(); renderLast(); renderMe(); renderLB(); return; }
   const c = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
   if (!c) return;
   const hit = byCode[c];
-  if (!hit){ msg.textContent = `No afterparty sales on ${c} yet. Check the spelling, or it will appear here after its first sale.`; return; }
+  if (!hit){ msg.textContent = `We can't find ${c} on the afterparty list. Check the spelling, or send us a DM on Instagram and we'll sort it.`; return; }
   S.me = hit.code; $('#code-in').value = hit.code; msg.textContent = 'Showing your numbers.';
   renderInc(); renderLast(); renderMe(); renderLB();
   if (fromUser) $('#me').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
 }
 
 document.addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]'); if (cp){ copyLink(cp); return; }
+  const tb = e.target.closest('[data-tab]'); if (tb){ setTab(tb.dataset.tab); return; }
   const v = e.target.closest('[data-v]'); if (v){ setView(v.dataset.v); if (v.classList.contains('cc')) scrollTo({top: 0, behavior: 'auto'}); return; }
   if (e.target.closest('[data-clear]')) setMe(null);
 });
 $('#find-form').addEventListener('submit', e => { e.preventDefault(); setMe($('#code-in').value, true); });
+$('#ml-q').addEventListener('input', renderLink);
+$('#tabs').addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const b = [...$('#tabs').children], i = b.findIndex(x => x.getAttribute('aria-selected') === 'true'); setTab(b[(i + d + b.length) % b.length].dataset.tab, true); });
 $('#modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.m = b.dataset.m; S.i = M[S.m].def; S.all = false; renderLB(); });
 $('#pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.i = +b.dataset.i; renderLB(); });
 $('#pick').addEventListener('change', e => { if (e.target.id === 'earlier' && e.target.value !== ''){ S.i = +e.target.value; renderLB(); } });
